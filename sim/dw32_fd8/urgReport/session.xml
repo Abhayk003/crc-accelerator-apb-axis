@@ -1,0 +1,54 @@
+<session version="1.1" release="R-2020.12-SP2-1" timestp="2026-12-19 10:53:27 GMT">
+  <info>
+    <attr name="datetime" value="Sat Dec 19 05:53:30 2026
+"/>
+    <attr name="command" value="urg -dir sim/dw32_fd8/cov.vdb -report sim/dw32_fd8/urgReport -format both"/>
+    <attr name="top_instance" value="tb_top"/>
+  </info>
+  <hvp>
+    <datadef>
+      <metdef name="Line" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Cond" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Toggle" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="FSM" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Branch" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Assert" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
+    </datadef>
+  </hvp>
+  <old_coverage>
+  <scope type="top" name="top">
+    <metric name="Line" value="207/210" />
+    <metric name="Cond" value="108/119" />
+    <metric name="Toggle" value="4344/4712" />
+    <metric name="FSM" value="6/7" />
+    <metric name="Branch" value="88/90" />
+    <metric name="Assert" value="16/18" />
+    <metric name="Group" value="100%" />
+  </scope>
+  <scope type="instance" name="top">
+  </scope>
+  <scope type="group" name="top">
+    <scope type="group" name="crc_uvm_pkg::crc_coverage::cg_reg">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="crc_uvm_pkg::crc_coverage::cg_pkt">
+      <metric name="Group" value="100%" />
+    </scope>
+  </scope>
+  <scope type="assert" name="Statistics">
+    <scorelist type="total" name="Design Hierarchy Assert">
+      <score name="Assert" value="16/18" />
+      <score name="Score" value="88.89" />
+    </scorelist>
+    <scorelist type="total" name="Module List Assert">
+      <score name="Assert" value="17/21" />
+      <score name="Score" value="80.95" />
+    </scorelist>
+    <scorelist type="total" name="Assertion">
+      <score name="Assert" value="17/21" />
+      <score name="Score" value="80.95" />
+    </scorelist>
+  </scope>
+  </old_coverage>
+</session>

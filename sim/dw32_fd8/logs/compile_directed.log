@@ -1,0 +1,50 @@
+Command: vcs -full64 -sverilog -timescale=1ns/1ps -debug_access+all +lint=TFIPC-L \
+-assert svaext +define+CRC_DATA_W=32 +define+CRC_FIFO_DEPTH=8 -f rtl/rtl.f tb/sva/crc_sva.sv \
+tb/directed/tb_crc_directed.sv -top tb_crc_directed -Mdir=sim/dw32_fd8/csrc_directed \
+-o sim/dw32_fd8/simv_directed -l sim/dw32_fd8/logs/compile_directed.log
+                         Chronologic VCS (TM)
+      Version R-2020.12-SP2-1_Full64 -- Sat Dec 19 04:11:34 2026
+
+                    Copyright (c) 1991 - 2021 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+Parsing design file 'rtl/crc_accel_pkg.sv'
+Parsing design file 'rtl/csum_unit.sv'
+Parsing design file 'rtl/crc_engine.sv'
+Parsing design file 'rtl/sync_fifo.sv'
+Parsing design file 'rtl/axis_rx.sv'
+Parsing design file 'rtl/input_mux.sv'
+Parsing design file 'rtl/ctrl_fsm.sv'
+Parsing design file 'rtl/apb_regs.sv'
+Parsing design file 'rtl/crc_accelerator_top.sv'
+Parsing design file 'tb/sva/crc_sva.sv'
+Parsing design file 'tb/directed/tb_crc_directed.sv'
+Top Level Modules:
+       tb_crc_directed
+TimeScale is 1 ns / 1 ps
+Starting vcs inline pass...
+
+7 modules and 0 UDP read.
+	However, due to incremental compilation, no re-compilation is necessary.
+make[1]: Entering directory '/home/synp11/crc_accel/sim/dw32_fd8/csrc_directed'
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+ld -shared  -Bsymbolic --no-relax  -o .//../simv_directed.daidir//_cuarc0.so objs/amcQw_d.o \
+
+rm -f _cuarc0.so
+if [ -x /home/synp11/crc_accel/sim/dw32_fd8/simv_directed ]; then chmod a-x /home/synp11/crc_accel/sim/dw32_fd8/simv_directed; \
+fi
+g++  -o /home/synp11/crc_accel/sim/dw32_fd8/simv_directed      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_directed.daidir \
+-Wl,-rpath=./simv_directed.daidir -Wl,-rpath=/home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib \
+-L/home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 \
+_164556_archive_1.so _prev_archive_1.so _cuarc0.so  SIM_l.o      rmapats_mop.o rmapats.o \
+rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o           -lvirsim -lerrorinf -lsnpsmalloc \
+-lvfs    -lvcsnew -lsimprofile -lreader_common /home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib/libBA.a \
+-luclinative /home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
+-lvcsucli    -Wl,-no-whole-archive       ./../simv_directed.daidir/vc_hdrs.o    /home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib/vcs_save_restore_new.o \
+-ldl  -lc -lm -lpthread -ldl 
+/home/synp11/crc_accel/sim/dw32_fd8/simv_directed up to date
+make[1]: Leaving directory '/home/synp11/crc_accel/sim/dw32_fd8/csrc_directed'
+CPU time: .359 seconds to compile + .201 seconds to elab + .191 seconds to link

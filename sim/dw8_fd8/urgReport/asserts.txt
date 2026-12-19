@@ -1,0 +1,81 @@
+Assertions
+
+
+Assertions by Category
+           ASSERT PROPERTIES SEQUENCES
+Total          16          5         0
+Category 0     16          5         0
+
+-------------------------------------------------------------------------------
+
+Assertions by Severity
+           ASSERT PROPERTIES SEQUENCES
+Total          16          5         0
+Severity 0     16          5         0
+
+-------------------------------------------------------------------------------
+
+Summary for Assertions
+                 NUMBER PERCENT
+Total Number         16  100.00
+Uncovered             2   12.50
+Success              14   87.50
+Failure               0    0.00
+Incomplete            0    0.00
+Without Attempts      2   12.50
+
+-------------------------------------------------------------------------------
+
+Summary for Cover Properties
+             NUMBER PERCENT
+Total Number      5  100.00
+Uncovered         1   20.00
+Matches           4   80.00
+
+-------------------------------------------------------------------------------
+
+Detail Report for Assertions
+
+Assertions Uncovered:
+                       ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0        0              0        0          0
+uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0        0              0        0          0
+
+Assertions Success:
+                          ASSERTIONS                          CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+tb_top.dut.u_crc_sva.a_apb_access_ends                               0        0   308356         131936        0          0
+tb_top.dut.u_crc_sva.a_apb_penable_needs_psel                        0        0   308356         174732        0          0
+tb_top.dut.u_crc_sva.a_apb_setup_then_access                         0        0   308356         131936        0          0
+tb_top.dut.u_crc_sva.a_apb_stable_while_wait                         0        0   308356          42796        0          0
+tb_top.dut.u_crc_sva.a_axis_full_non_last                            0        0   308356         174425        0          0
+tb_top.dut.u_crc_sva.a_axis_hold                                     0        0   308356            595        0          0
+tb_top.dut.u_crc_sva.a_axis_keep_contig                              0        0   308356         174821        0          0
+tb_top.dut.u_crc_sva.a_axis_keep_nonzero                             0        0   308356         174821        0          0
+tb_top.dut.u_crc_sva.a_cfg_locked                                    0        0   308356         293661        0          0
+tb_top.dut.u_crc_sva.a_done_only_idle                                0        0   308356           6625        0          0
+tb_top.dut.u_crc_sva.a_fifo_no_overflow                              0        0   308356         174226        0          0
+tb_top.dut.u_crc_sva.a_fifo_no_underflow                             0        0   308356         174210        0          0
+tb_top.dut.u_crc_sva.a_pslverr_in_access                             0        0   308356             24        0          0
+uvm_pkg.\uvm_component_name_check_visitor::visit .unnamed$$_0        0        0     1300           1300        0          0
+
+Assertions Without Attempts:
+                       ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0        0              0        0          0
+uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0        0              0        0          0
+
+-------------------------------------------------------------------------------
+
+Detail Report for Cover Properties
+
+Cover Properties Uncovered:
+          COVER PROPERTIES          CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
+tb_top.dut.u_crc_sva.c_partial_last        0        0   308356       0          0
+
+Cover Properties Matches:
+           COVER PROPERTIES           CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
+tb_top.dut.u_crc_sva.c_apb_wait_state        0        0   308356   42796          0
+tb_top.dut.u_crc_sva.c_axis_stall            0        0   308356     595          0
+tb_top.dut.u_crc_sva.c_fifo_full             0        0   308356     595          0
+tb_top.dut.u_crc_sva.c_pslverr               0        0   308356      24          0
+
+

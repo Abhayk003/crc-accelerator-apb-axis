@@ -1,0 +1,24 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.03  98.57  90.76  92.41  85.71  97.78  80.95 
+
+
+Total modules in report: 13
+-------------------------------------------------------------------------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+ 33.33 --     --     --     --     --      33.33 uvm_pkg             
+ 85.81  97.30 100.00  51.61  85.71  94.44 --     ctrl_fsm            
+ 89.50  97.50  84.21  82.53 --      93.75 --     input_mux           
+ 91.28  85.71 --      99.24 --     --      88.89 crc_sva             
+ 91.67 100.00 --      83.33 --     --     --     tb_top              
+ 93.54 --     --      93.54 --     --     --     crc_accelerator_top 
+ 94.15 100.00  77.78  98.80 --     100.00 --     sync_fifo           
+ 95.16 100.00  90.48  90.17 --     100.00 --     apb_regs            
+ 98.05 --     --      98.05 --     --     --     apb_if              
+ 98.70 --     --      98.70 --     --     --     axis_if             
+ 99.07 100.00 100.00  96.28 --     100.00 --     csum_unit           
+ 99.67 --     100.00  99.34 --     --     --     axis_rx             
+ 99.88 100.00 100.00  99.54 --     100.00 --     crc_engine          
+

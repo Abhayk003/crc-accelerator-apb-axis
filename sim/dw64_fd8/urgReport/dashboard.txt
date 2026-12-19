@@ -1,0 +1,33 @@
+Dashboard
+
+Date: Sat Dec 19 05:58:11 2026
+
+User: synp11
+
+Version: R-2020.12-SP2-1
+Command line: urg -dir sim/dw64_fd8/cov.vdb -report sim/dw64_fd8/urgReport -format both
+Number of tests: 26
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
+ 93.45  98.57  90.76  92.41  85.71  97.78  88.89 100.00 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 92.35  98.57  90.76  92.41  85.71  97.78  88.89 tb_top 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.03  98.57  90.76  92.41  85.71  97.78  80.95 
+
+
+-------------------------------------------------------------------------------
+Total Groups Coverage Summary 
+SCORE  INST SCORE WEIGHT 
+100.00 100.00     1      
+

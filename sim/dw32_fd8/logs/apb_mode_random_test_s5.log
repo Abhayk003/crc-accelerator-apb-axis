@@ -1,0 +1,146 @@
+Command: /home/synp11/crc_accel/sim/dw32_fd8/simv +UVM_TESTNAME=apb_mode_random_test +ntb_random_seed=5 +UVM_VERBOSITY=UVM_MEDIUM -cm line+cond+fsm+tgl+branch+assert -cm_dir sim/dw32_fd8/cov.vdb -cm_name apb_mode_random_test_s5 -l sim/dw32_fd8/logs/apb_mode_random_test_s5.log
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2-1_Full64; Runtime version R-2020.12-SP2-1_Full64;  Dec 19 05:32 2026
+UVM_INFO /home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test apb_mode_random_test...
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 325000: uvm_test_top.env.sb [SB_MATCH]  APB len=0 cfg=0x080 result=0x00000000
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 365000: uvm_test_top.env.sb [SB_PERF] len=0  CYCLE_COUNT=0  (0.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 4005000: uvm_test_top.env.sb [SB_MATCH]  APB len=687 cfg=0x018 result=0x00000015
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 4045000: uvm_test_top.env.sb [SB_PERF] len=687  CYCLE_COUNT=344  (15.98 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 6065000: uvm_test_top.env.sb [SB_MATCH]  APB len=361 cfg=0x016 result=0x390a52f8
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 6105000: uvm_test_top.env.sb [SB_PERF] len=361  CYCLE_COUNT=182  (15.87 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 10765000: uvm_test_top.env.sb [SB_MATCH]  APB len=889 cfg=0x058 result=0x0000d108
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 10805000: uvm_test_top.env.sb [SB_PERF] len=889  CYCLE_COUNT=446  (15.95 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 14905000: uvm_test_top.env.sb [SB_MATCH]  APB len=780 cfg=0x01c result=0xde6a14a9
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 14945000: uvm_test_top.env.sb [SB_PERF] len=780  CYCLE_COUNT=390  (16.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 17125000: uvm_test_top.env.sb [SB_MATCH]  APB len=393 cfg=0x01a result=0x00009533
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 17165000: uvm_test_top.env.sb [SB_PERF] len=393  CYCLE_COUNT=198  (15.88 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 18565000: uvm_test_top.env.sb [SB_MATCH]  APB len=239 cfg=0x001 result=0x000020ac
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 18605000: uvm_test_top.env.sb [SB_PERF] len=239  CYCLE_COUNT=120  (15.93 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 22625000: uvm_test_top.env.sb [SB_MATCH]  APB len=762 cfg=0x012 result=0x00003860
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 22665000: uvm_test_top.env.sb [SB_PERF] len=762  CYCLE_COUNT=382  (15.96 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 25225000: uvm_test_top.env.sb [SB_MATCH]  APB len=469 cfg=0x000 result=0x00000043
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 25265000: uvm_test_top.env.sb [SB_PERF] len=469  CYCLE_COUNT=236  (15.90 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 26425000: uvm_test_top.env.sb [SB_MATCH]  APB len=190 cfg=0x04a result=0x0000b135
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 26465000: uvm_test_top.env.sb [SB_PERF] len=190  CYCLE_COUNT=96  (15.83 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 27745000: uvm_test_top.env.sb [SB_MATCH]  APB len=216 cfg=0x014 result=0xcf687ee2
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 27785000: uvm_test_top.env.sb [SB_PERF] len=216  CYCLE_COUNT=108  (16.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 32285000: uvm_test_top.env.sb [SB_MATCH]  APB len=858 cfg=0x0b7 result=0x0000959c
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 32325000: uvm_test_top.env.sb [SB_PERF] len=858  CYCLE_COUNT=430  (15.96 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 33245000: uvm_test_top.env.sb [SB_MATCH]  APB len=142 cfg=0x0bc result=0xd96c26e3
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 33285000: uvm_test_top.env.sb [SB_PERF] len=142  CYCLE_COUNT=72  (15.78 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 38225000: uvm_test_top.env.sb [SB_MATCH]  APB len=947 cfg=0x01b result=0x0000d24b
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 38265000: uvm_test_top.env.sb [SB_PERF] len=947  CYCLE_COUNT=474  (15.98 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 38905000: uvm_test_top.env.sb [SB_MATCH]  APB len=88 cfg=0x050 result=0x0000c346
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 38945000: uvm_test_top.env.sb [SB_PERF] len=88  CYCLE_COUNT=44  (16.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 42085000: uvm_test_top.env.sb [SB_MATCH]  APB len=588 cfg=0x022 result=0x000000db
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 42125000: uvm_test_top.env.sb [SB_PERF] len=588  CYCLE_COUNT=294  (16.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 42405000: uvm_test_top.env.sb [SB_MATCH]  APB len=13 cfg=0x04c result=0x000093b4
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 42445000: uvm_test_top.env.sb [SB_PERF] len=13  CYCLE_COUNT=8  (13.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 43825000: uvm_test_top.env.sb [SB_MATCH]  APB len=234 cfg=0x07e result=0x00007746
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 43865000: uvm_test_top.env.sb [SB_PERF] len=234  CYCLE_COUNT=118  (15.86 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 44365000: uvm_test_top.env.sb [SB_MATCH]  APB len=59 cfg=0x04a result=0x00005703
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 44405000: uvm_test_top.env.sb [SB_PERF] len=59  CYCLE_COUNT=30  (15.73 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 48905000: uvm_test_top.env.sb [SB_MATCH]  APB len=858 cfg=0x016 result=0x9e5e7678
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 48945000: uvm_test_top.env.sb [SB_PERF] len=858  CYCLE_COUNT=430  (15.96 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 52965000: uvm_test_top.env.sb [SB_MATCH]  APB len=763 cfg=0x059 result=0x00003cf6
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 53005000: uvm_test_top.env.sb [SB_PERF] len=763  CYCLE_COUNT=382  (15.98 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 56565000: uvm_test_top.env.sb [SB_MATCH]  APB len=671 cfg=0x00a result=0x0000b7e9
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 56605000: uvm_test_top.env.sb [SB_PERF] len=671  CYCLE_COUNT=336  (15.98 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 58985000: uvm_test_top.env.sb [SB_MATCH]  APB len=433 cfg=0x01e result=0xfc20cf08
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 59025000: uvm_test_top.env.sb [SB_PERF] len=433  CYCLE_COUNT=218  (15.89 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 59325000: uvm_test_top.env.sb [SB_MATCH]  APB len=18 cfg=0x00e result=0x75991dcf
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 59365000: uvm_test_top.env.sb [SB_PERF] len=18  CYCLE_COUNT=10  (14.40 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 63165000: uvm_test_top.env.sb [SB_MATCH]  APB len=719 cfg=0x016 result=0x0d452515
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 63205000: uvm_test_top.env.sb [SB_PERF] len=719  CYCLE_COUNT=360  (15.98 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 67625000: uvm_test_top.env.sb [SB_MATCH]  APB len=843 cfg=0x010 result=0x00000015
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 67665000: uvm_test_top.env.sb [SB_PERF] len=843  CYCLE_COUNT=422  (15.98 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 68105000: uvm_test_top.env.sb [SB_MATCH]  APB len=46 cfg=0x019 result=0x00002a8a
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 68145000: uvm_test_top.env.sb [SB_PERF] len=46  CYCLE_COUNT=24  (15.33 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 70685000: uvm_test_top.env.sb [SB_MATCH]  APB len=465 cfg=0x089 result=0x000028b2
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 70725000: uvm_test_top.env.sb [SB_PERF] len=465  CYCLE_COUNT=234  (15.90 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 74585000: uvm_test_top.env.sb [SB_MATCH]  APB len=729 cfg=0x090 result=0x48322cc7
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 74625000: uvm_test_top.env.sb [SB_PERF] len=729  CYCLE_COUNT=366  (15.93 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 76585000: uvm_test_top.env.sb [SB_MATCH]  APB len=350 cfg=0x00e result=0xc8009b4b
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 76625000: uvm_test_top.env.sb [SB_PERF] len=350  CYCLE_COUNT=176  (15.91 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 81085000: uvm_test_top.env.sb [SB_MATCH]  APB len=850 cfg=0x082 result=0x2bf23ac3
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 81125000: uvm_test_top.env.sb [SB_PERF] len=850  CYCLE_COUNT=426  (15.96 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 82885000: uvm_test_top.env.sb [SB_MATCH]  APB len=312 cfg=0x09f result=0x00008ac0
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 82925000: uvm_test_top.env.sb [SB_PERF] len=312  CYCLE_COUNT=156  (16.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 86945000: uvm_test_top.env.sb [SB_MATCH]  APB len=762 cfg=0x00b result=0x0000a4de
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 86985000: uvm_test_top.env.sb [SB_PERF] len=762  CYCLE_COUNT=382  (15.96 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 90665000: uvm_test_top.env.sb [SB_MATCH]  APB len=695 cfg=0x009 result=0x0000d2e6
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 90705000: uvm_test_top.env.sb [SB_PERF] len=695  CYCLE_COUNT=348  (15.98 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 92905000: uvm_test_top.env.sb [SB_MATCH]  APB len=398 cfg=0x0a6 result=0x579a0e1e
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 92945000: uvm_test_top.env.sb [SB_PERF] len=398  CYCLE_COUNT=200  (15.92 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 95705000: uvm_test_top.env.sb [SB_MATCH]  APB len=510 cfg=0x08e result=0x9fa4cd6d
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 95745000: uvm_test_top.env.sb [SB_PERF] len=510  CYCLE_COUNT=256  (15.94 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 98565000: uvm_test_top.env.sb [SB_MATCH]  APB len=524 cfg=0x04a result=0x0000d800
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 98605000: uvm_test_top.env.sb [SB_PERF] len=524  CYCLE_COUNT=262  (16.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 98905000: uvm_test_top.env.sb [SB_MATCH]  APB len=20 cfg=0x002 result=0x00006223
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 98945000: uvm_test_top.env.sb [SB_PERF] len=20  CYCLE_COUNT=10  (16.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 101645000: uvm_test_top.env.sb [SB_MATCH]  APB len=500 cfg=0x012 result=0x000000e1
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 101685000: uvm_test_top.env.sb [SB_PERF] len=500  CYCLE_COUNT=250  (16.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 106545000: uvm_test_top.env.sb [SB_MATCH]  APB len=932 cfg=0x001 result=0x0000d6c3
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 106585000: uvm_test_top.env.sb [SB_PERF] len=932  CYCLE_COUNT=466  (16.00 bits/cycle)
+UVM_INFO tb/uvm/crc_scoreboard.svh(187) @ 109705000: uvm_test_top.env.sb [SB_MATCH]  APB len=581 cfg=0x00a result=0x0000bd94
+UVM_INFO tb/uvm/crc_scoreboard.svh(103) @ 109745000: uvm_test_top.env.sb [SB_PERF] len=581  CYCLE_COUNT=292  (15.92 bits/cycle)
+UVM_INFO /home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 110265000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO tb/uvm/crc_coverage.svh(101) @ 110265000: uvm_test_top.env.cov [COV] packet coverage = 58.93%   register coverage = 65.95%
+UVM_INFO tb/uvm/crc_scoreboard.svh(211) @ 110265000: uvm_test_top.env.sb [SB_REPORT] packets checked: 41   mismatches: 0
+UVM_INFO tb/uvm/crc_tests.svh(44) @ 110265000: uvm_test_top [RESULT] **** TEST PASSED ****
+UVM_INFO /home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 110265000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   88
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[COV]     1
+[RESULT]     1
+[RNTST]     1
+[SB_MATCH]    41
+[SB_PERF]    41
+[SB_REPORT]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time            110265000
+"tb/sva/crc_sva.sv", 97: tb_top.dut.u_crc_sva.c_fifo_full, 11026 attempts, 0 match
+"tb/sva/crc_sva.sv", 98: tb_top.dut.u_crc_sva.c_axis_stall, 11026 attempts, 0 match
+"tb/sva/crc_sva.sv", 99: tb_top.dut.u_crc_sva.c_apb_wait_state, 11026 attempts, 0 match
+"tb/sva/crc_sva.sv", 100: tb_top.dut.u_crc_sva.c_pslverr, 11026 attempts, 0 match
+"tb/sva/crc_sva.sv", 101: tb_top.dut.u_crc_sva.c_partial_last, 11026 attempts, 0 match
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 110265000 ps
+CPU Time:      0.630 seconds;       Data structure size:   0.6Mb
+Sat Dec 19 05:32:19 2026

@@ -1,0 +1,2740 @@
+===============================================================================
+Module : uvm_pkg
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 33.33 --     --     --     --     --      33.33 
+
+Source File(s) : 
+
+/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv
+
+Module self-instances :
+
+SCORE LINE COND TOGGLE FSM BRANCH ASSERT NAME 
+
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : uvm_pkg
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       3     1         33.33   1                 33.33   
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            3     1         33.33   1                 33.33   
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                                                  Attempts Real Successes Failures Incomplete 
+\uvm_component_name_check_visitor::visit .unnamed$$_0 1950     1950           0        0          
+\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1        0        0              0        0          
+\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1       0        0              0        0          
+
+
+===============================================================================
+Module : ctrl_fsm
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 85.38  97.30 100.00  49.44  85.71  94.44 --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/rtl/ctrl_fsm.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+ 85.38  97.30 100.00  49.44  85.71  94.44 --     tb_top.dut.u_fsm 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : ctrl_fsm
+
+             Line No.   Total   Covered  Percent
+TOTAL                       37       36    97.30
+ROUTINE            48        4        4   100.00
+ALWAYS             55        9        8    88.89
+ALWAYS             74       24       24   100.00
+
+47                          logic [7:0] n;
+48         1/1              n = '0;
+49         2/2              for (int i = 0; i < DATA_W/8; i++) n = n + {7'd0, k[i]};
+50         1/1              return n;
+51                        endfunction
+52                      
+53                        // next state
+54                        always_comb begin
+55         1/1              state_d = state_q;
+56         1/1              case (state_q)
+57         2/2                S_IDLE:  if (start) state_d = S_LOAD;
+                        MISSING_ELSE
+58         1/1                S_LOAD:  state_d = (!src_sel && pkt_len_zero) ? S_FINAL : S_RUN;
+59         2/2                S_RUN:   if (beat_valid && beat_last) state_d = S_FINAL;
+                        MISSING_ELSE
+60         1/1                S_FINAL: state_d = S_IDLE;
+61         0/1     ==>        default: state_d = S_IDLE;
+62                          endcase
+63                        end
+64                      
+65                        assign eng_load     = (state_q == S_LOAD);
+66                        assign eng_ready    = (state_q == S_RUN);
+67                        assign eng_beat_en  = (state_q == S_RUN) && beat_valid;
+68                        assign eng_finalize = (state_q == S_FINAL);
+69                        assign done_set     = (state_q == S_FINAL);
+70                        assign busy         = (state_q != S_IDLE) || start;
+71                        assign state_o      = state_q;
+72                      
+73                        always_ff @(posedge clk or negedge rst_n) begin
+74         1/1              if (!rst_n) begin
+75         1/1                state_q     <= S_IDLE;
+76         1/1                counting_q  <= 1'b0;
+77         1/1                cycle_count <= '0;
+78         1/1                byte_count  <= '0;
+79         1/1              end else if (soft_rst) begin
+80         1/1                state_q     <= S_IDLE;
+81         1/1                counting_q  <= 1'b0;
+82         1/1                cycle_count <= '0;
+83         1/1                byte_count  <= '0;
+84                          end else begin
+85         1/1                state_q <= state_d;
+86         1/1                case (state_q)
+87                              S_LOAD: begin
+88         1/1                    counting_q  <= 1'b0;
+89         1/1                    cycle_count <= '0;
+90         1/1                    byte_count  <= '0;
+91                              end
+92                              S_RUN: begin
+93         2/2                    if (counting_q || eng_beat_en) cycle_count <= cycle_count + 32'd1;
+                        MISSING_ELSE
+94         1/1                    if (eng_beat_en) begin
+95         1/1                      counting_q <= 1'b1;
+96         1/1                      byte_count <= byte_count + 32'(count_keep(beat_keep));
+97                                end
+                        MISSING_ELSE
+98                              end
+99                              S_FINAL: begin
+100        2/2                    if (counting_q) cycle_count <= cycle_count + 32'd1;
+                        MISSING_ELSE
+101        1/1                    counting_q <= 1'b0;
+102                             end
+103        1/1                  default: ;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : ctrl_fsm
+
+               Total   Covered  Percent
+Conditions         17       17   100.00
+Logical            17       17   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       58
+ EXPRESSION ((((!src_sel)) && pkt_len_zero) ? S_FINAL : S_RUN)
+             ---------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       58
+ SUB-EXPRESSION (((!src_sel)) && pkt_len_zero)
+                 ------1-----    ------2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       59
+ EXPRESSION (beat_valid && beat_last)
+             -----1----    ----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       93
+ EXPRESSION (counting_q || eng_beat_en)
+             -----1----    -----2-----
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       67
+ EXPRESSION ((state_q == S_RUN) && beat_valid)
+             ---------1--------    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       70
+ EXPRESSION ((state_q != S_IDLE) || start)
+             ---------1---------    --2--
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : ctrl_fsm
+                Total Covered Percent 
+Totals          21    16      76.19   
+Total Bits      178   88      49.44   
+Total Bits 0->1 89    44      49.44   
+Total Bits 1->0 89    44      49.44   
+
+                             
+Ports          18  13 72.22  
+Port Bits      168 78 46.43  
+Port Bits 0->1 84  39 46.43  
+Port Bits 1->0 84  39 46.43  
+
+                              
+Signals          3  3  100.00 
+Signal Bits      10 10 100.00 
+Signal Bits 0->1 5  5  100.00 
+Signal Bits 1->0 5  5  100.00 
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst_n              No     No          Yes         INPUT     
+soft_rst           Yes    Yes         Yes         INPUT     
+start              Yes    Yes         Yes         INPUT     
+src_sel            Yes    Yes         Yes         INPUT     
+pkt_len_zero       No     Yes         No          INPUT     
+beat_valid         Yes    Yes         Yes         INPUT     
+beat_last          Yes    Yes         Yes         INPUT     
+beat_keep[0]       No     No          No          INPUT     
+beat_keep[3:1]     Yes    Yes         Yes         INPUT     
+eng_ready          Yes    Yes         Yes         OUTPUT    
+eng_load           Yes    Yes         Yes         OUTPUT    
+eng_beat_en        Yes    Yes         Yes         OUTPUT    
+eng_finalize       Yes    Yes         Yes         OUTPUT    
+busy               Yes    Yes         Yes         OUTPUT    
+done_set           Yes    Yes         Yes         OUTPUT    
+cycle_count[9:0]   Yes    Yes         Yes         OUTPUT    
+cycle_count[31:10] No     No          No          OUTPUT    
+byte_count[10:0]   Yes    Yes         Yes         OUTPUT    
+byte_count[31:11]  No     No          No          OUTPUT    
+state_o[1:0]       Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+             Toggle Toggle 1->0 Toggle 0->1 
+state_q[1:0] Yes    Yes         Yes         
+state_d[1:0] Yes    Yes         Yes         
+counting_q   Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+FSM Coverage for Module : ctrl_fsm
+Summary for FSM :: state_q
+            Total Covered Percent                         
+States      4     4       100.00  (Not included in score) 
+Transitions 7     6       85.71                           
+Sequences   0     0                                       
+
+State, Transition and Sequence Details for FSM :: state_q
+-------------------------------------------------------------------------------
+states  Line No. Covered 
+S_FINAL 58       Covered 
+S_IDLE  75       Covered 
+S_LOAD  57       Covered 
+S_RUN   58       Covered 
+
+transitions     Line No. Covered     
+S_FINAL->S_IDLE 75       Covered     
+S_IDLE->S_LOAD  57       Covered     
+S_LOAD->S_FINAL 58       Covered     
+S_LOAD->S_IDLE  75       Not Covered 
+S_LOAD->S_RUN   58       Covered     
+S_RUN->S_FINAL  59       Covered     
+S_RUN->S_IDLE   75       Covered     
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : ctrl_fsm
+         Line No. Total Covered Percent 
+Branches          18    17      94.44   
+CASE     56       8     7       87.50   
+IF       74       10    10      100.00  
+
+
+56             case (state_q)
+               -1-  
+57               S_IDLE:  if (start) state_d = S_LOAD;
+                          -2-  
+                 ==>
+                 MISSING_ELSE
+                 ==>
+58               S_LOAD:  state_d = (!src_sel && pkt_len_zero) ? S_FINAL : S_RUN;
+                                                               -3-  
+                                                               ==>  
+                                                               ==>  
+59               S_RUN:   if (beat_valid && beat_last) state_d = S_FINAL;
+                          -4-  
+                 ==>
+                 MISSING_ELSE
+                 ==>
+60               S_FINAL: state_d = S_IDLE;
+                 ==>
+61               default: state_d = S_IDLE;
+                 ==>
+
+Branches:
+
+-1-      -2- -3- -4- Status      
+S_IDLE   1   -   -   Covered     
+S_IDLE   0   -   -   Covered     
+S_LOAD   -   1   -   Covered     
+S_LOAD   -   0   -   Covered     
+S_RUN    -   -   1   Covered     
+S_RUN    -   -   0   Covered     
+S_FINAL  -   -   -   Covered     
+default  -   -   -   Not Covered 
+
+
+74             if (!rst_n) begin
+               -1-  
+75               state_q     <= S_IDLE;
+                 ==>
+76               counting_q  <= 1'b0;
+77               cycle_count <= '0;
+78               byte_count  <= '0;
+79             end else if (soft_rst) begin
+                        -2-  
+80               state_q     <= S_IDLE;
+                 ==>
+81               counting_q  <= 1'b0;
+82               cycle_count <= '0;
+83               byte_count  <= '0;
+84             end else begin
+85               state_q <= state_d;
+86               case (state_q)
+                 -3-  
+87                 S_LOAD: begin
+88                   counting_q  <= 1'b0;
+                     ==>
+89                   cycle_count <= '0;
+90                   byte_count  <= '0;
+91                 end
+92                 S_RUN: begin
+93                   if (counting_q || eng_beat_en) cycle_count <= cycle_count + 32'd1;
+                     -4-  
+                     ==>
+                     MISSING_ELSE
+                     ==>
+94                   if (eng_beat_en) begin
+                     -5-  
+95                     counting_q <= 1'b1;
+                       ==>
+96                     byte_count <= byte_count + 32'(count_keep(beat_keep));
+97                   end
+                     MISSING_ELSE
+                     ==>
+98                 end
+99                 S_FINAL: begin
+100                  if (counting_q) cycle_count <= cycle_count + 32'd1;
+                     -6-  
+                     ==>
+                     MISSING_ELSE
+                     ==>
+101                  counting_q <= 1'b0;
+102                end
+103                default: ;
+                   ==>
+
+Branches:
+
+-1- -2- -3-      -4- -5- -6- Status  
+1   -   -        -   -   -   Covered 
+0   1   -        -   -   -   Covered 
+0   0   S_LOAD   -   -   -   Covered 
+0   0   S_RUN    1   -   -   Covered 
+0   0   S_RUN    0   -   -   Covered 
+0   0   S_RUN    -   1   -   Covered 
+0   0   S_RUN    -   0   -   Covered 
+0   0   S_FINAL  -   -   1   Covered 
+0   0   S_FINAL  -   -   0   Covered 
+0   0   default  -   -   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_fsm
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 85.38  97.30 100.00  49.44  85.71  94.44 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 85.38  97.30 100.00  49.44  85.71  94.44 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 85.38  97.30 100.00  49.44  85.71  94.44 --     ctrl_fsm 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 92.03 --     --      92.03 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : input_mux
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.10  97.50  84.21  88.95 --      93.75 --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/rtl/input_mux.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+ 91.10  97.50  84.21  88.95 --      93.75 --     tb_top.dut.u_mux 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : input_mux
+
+             Line No.   Total   Covered  Percent
+TOTAL                       40       39    97.50
+ALWAYS             70        5        5   100.00
+ALWAYS             88       26       25    96.15
+ALWAYS            120        9        9   100.00
+
+69                            always_comb begin
+70         1/1                  case (hold_nb_q)
+71         1/1                    3'd1:    k4 = 4'b0001;
+72         1/1                    3'd2:    k4 = 4'b0011;
+73         1/1                    3'd3:    k4 = 4'b0111;
+74         1/1                    default: k4 = 4'b1111;
+75                              endcase
+76                            end
+77                            assign apb_data      = DATA_W'(hold_word_q);
+78                            assign apb_keep      = NB'(k4);
+79                            assign apb_finishing = 1'b1;
+80                            assign apb_last      = hold_last_q;
+81                          end
+82                        endgenerate
+83                      
+84                        assign apb_accept    = !src_sel && hold_valid_q && eng_ready;
+85                        assign apb_hold_free = !hold_valid_q || (apb_accept && apb_finishing);
+86                      
+87                        always_ff @(posedge clk or negedge rst_n) begin
+88         1/1              if (!rst_n) begin
+89         1/1                remaining_q  <= '0;
+90         1/1                hold_valid_q <= 1'b0;
+91         1/1                hold_word_q  <= '0;
+92         1/1                hold_nb_q    <= '0;
+93         1/1                hold_last_q  <= 1'b0;
+94         1/1                hold_idx_q   <= '0;
+95         1/1              end else if (soft_rst) begin
+96         1/1                remaining_q  <= '0;
+97         1/1                hold_valid_q <= 1'b0;
+98         1/1                hold_nb_q    <= '0;
+99         1/1                hold_last_q  <= 1'b0;
+100        1/1                hold_idx_q   <= '0;
+101                         end else begin
+102        2/2                if (start && !src_sel) remaining_q <= pkt_len;
+                        MISSING_ELSE
+103                     
+104        1/1                if (dat_wr) begin
+105        1/1                  hold_valid_q <= 1'b1;
+106        1/1                  hold_word_q  <= dat_wdata;
+107        1/1                  hold_nb_q    <= nb_new;
+108        1/1                  hold_last_q  <= (remaining_q <= 32'd4);
+109        1/1                  hold_idx_q   <= 2'd0;
+110        1/1                  remaining_q  <= remaining_q - 32'(nb_new);
+111        1/1                end else if (apb_accept) begin
+112        2/2                  if (apb_finishing) hold_valid_q <= 1'b0;
+113        0/1     ==>          else               hold_idx_q   <= hold_idx_q + 2'd1;
+114                           end
+                        MISSING_ELSE
+115                         end
+116                       end
+117                     
+118                       // Source select
+119                       always_comb begin
+120        1/1              if (src_sel) begin
+121        1/1                beat_valid = !fifo_empty;
+122        1/1                beat_data  = fifo_rd_data[DATA_W-1:0];
+123        1/1                beat_keep  = fifo_rd_data[DATA_W +: NB];
+124        1/1                beat_last  = fifo_rd_data[DATA_W+NB];
+125                         end else begin
+126        1/1                beat_valid = hold_valid_q;
+127        1/1                beat_data  = apb_data;
+128        1/1                beat_keep  = apb_keep;
+129        1/1                beat_last  = apb_last;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : input_mux
+
+               Total   Covered  Percent
+Conditions         19       16    84.21
+Logical            19       16    84.21
+Non-Logical         0        0
+Event               0        0
+
+ LINE       102
+ EXPRESSION (start && ((!src_sel)))
+             --1--    ------2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       58
+ EXPRESSION ((remaining_q >= 32'd4) ? 3'd4 : remaining_q[2:0])
+             -----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       84
+ EXPRESSION (((!src_sel)) && hold_valid_q && eng_ready)
+             ------1-----    ------2-----    ----3----
+
+-1- -2- -3- Status
+ 0   1   1  Not Covered
+ 1   0   1  Covered
+ 1   1   0  Not Covered
+ 1   1   1  Covered
+
+ LINE       85
+ EXPRESSION (((!hold_valid_q)) || (apb_accept && apb_finishing))
+             --------1--------    --------------2--------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       85
+ SUB-EXPRESSION (apb_accept && apb_finishing)
+                 -----1----    ------2------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       133
+ EXPRESSION (src_sel && ((!fifo_empty)) && eng_ready)
+             ---1---    -------2-------    ----3----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : input_mux
+                Total Covered Percent 
+Totals          31    22      70.97   
+Total Bits      534   475     88.95   
+Total Bits 0->1 267   238     89.14   
+Total Bits 1->0 267   237     88.76   
+
+                              
+Ports          18  14  77.78  
+Port Bits      300 293 97.67  
+Port Bits 0->1 150 147 98.00  
+Port Bits 1->0 150 146 97.33  
+
+                                
+Signals          13  8   61.54  
+Signal Bits      234 182 77.78  
+Signal Bits 0->1 117 91  77.78  
+Signal Bits 1->0 117 91  77.78  
+
+Port Details
+                    Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                 Yes    Yes         Yes         INPUT     
+rst_n               No     No          Yes         INPUT     
+soft_rst            Yes    Yes         Yes         INPUT     
+src_sel             Yes    Yes         Yes         INPUT     
+start               Yes    Yes         Yes         INPUT     
+pkt_len[31:0]       Yes    Yes         Yes         INPUT     
+dat_wr              Yes    Yes         Yes         INPUT     
+dat_wdata[31:0]     Yes    Yes         Yes         INPUT     
+apb_hold_free       No     No          No          OUTPUT    
+apb_data_ok         Yes    Yes         Yes         OUTPUT    
+fifo_rd_data[31:0]  Yes    Yes         Yes         INPUT     
+fifo_rd_data[32]    No     No          No          INPUT     
+fifo_rd_data[36:33] Yes    Yes         Yes         INPUT     
+fifo_empty          Yes    Yes         Yes         INPUT     
+fifo_rd_en          Yes    Yes         Yes         OUTPUT    
+eng_ready           Yes    Yes         Yes         INPUT     
+beat_valid          Yes    Yes         Yes         OUTPUT    
+beat_data[31:0]     Yes    Yes         Yes         OUTPUT    
+beat_keep[0]        No     No          No          OUTPUT    
+beat_keep[3:1]      Yes    Yes         Yes         OUTPUT    
+beat_last           Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                   Toggle Toggle 1->0 Toggle 0->1 
+remaining_q[10:0]  Yes    Yes         Yes         
+remaining_q[31:11] No     No          No          
+hold_valid_q       Yes    Yes         Yes         
+hold_word_q[31:0]  Yes    Yes         Yes         
+hold_nb_q[2:0]     Yes    Yes         Yes         
+hold_last_q        Yes    Yes         Yes         
+hold_idx_q[1:0]    No     No          No          
+nb_new[2:0]        Yes    Yes         Yes         
+apb_accept         Yes    Yes         Yes         
+apb_finishing      No     No          No          
+apb_data[31:0]     Yes    Yes         Yes         
+apb_keep[0]        No     No          No          
+apb_keep[3:1]      Yes    Yes         Yes         
+apb_last           Yes    Yes         Yes         
+g_wide.k4[0]       No     No          No          
+g_wide.k4[3:1]     Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : input_mux
+         Line No. Total Covered Percent 
+Branches          16    15      93.75   
+TERNARY  58       2     2       100.00  
+IF       88       8     7       87.50   
+IF       120      2     2       100.00  
+CASE     70       4     4       100.00  
+
+
+58           assign nb_new      = (remaining_q >= 32'd4) ? 3'd4 : remaining_q[2:0];
+                                                         -1-  
+                                                         ==>  
+                                                         ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+88             if (!rst_n) begin
+               -1-  
+89               remaining_q  <= '0;
+                 ==>
+90               hold_valid_q <= 1'b0;
+91               hold_word_q  <= '0;
+92               hold_nb_q    <= '0;
+93               hold_last_q  <= 1'b0;
+94               hold_idx_q   <= '0;
+95             end else if (soft_rst) begin
+                        -2-  
+96               remaining_q  <= '0;
+                 ==>
+97               hold_valid_q <= 1'b0;
+98               hold_nb_q    <= '0;
+99               hold_last_q  <= 1'b0;
+100              hold_idx_q   <= '0;
+101            end else begin
+102              if (start && !src_sel) remaining_q <= pkt_len;
+                 -3-  
+                 ==>
+                 MISSING_ELSE
+                 ==>
+103        
+104              if (dat_wr) begin
+                 -4-  
+105                hold_valid_q <= 1'b1;
+                   ==>
+106                hold_word_q  <= dat_wdata;
+107                hold_nb_q    <= nb_new;
+108                hold_last_q  <= (remaining_q <= 32'd4);
+109                hold_idx_q   <= 2'd0;
+110                remaining_q  <= remaining_q - 32'(nb_new);
+111              end else if (apb_accept) begin
+                          -5-  
+112                if (apb_finishing) hold_valid_q <= 1'b0;
+                   -6-  
+                   ==>
+113                else               hold_idx_q   <= hold_idx_q + 2'd1;
+                   ==>
+114              end
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- -2- -3- -4- -5- -6- Status      
+1   -   -   -   -   -   Covered     
+0   1   -   -   -   -   Covered     
+0   0   1   -   -   -   Covered     
+0   0   0   -   -   -   Covered     
+0   0   -   1   -   -   Covered     
+0   0   -   0   1   1   Covered     
+0   0   -   0   1   0   Not Covered 
+0   0   -   0   0   -   Covered     
+
+
+120            if (src_sel) begin
+               -1-  
+121              beat_valid = !fifo_empty;
+                 ==>
+122              beat_data  = fifo_rd_data[DATA_W-1:0];
+123              beat_keep  = fifo_rd_data[DATA_W +: NB];
+124              beat_last  = fifo_rd_data[DATA_W+NB];
+125            end else begin
+126              beat_valid = hold_valid_q;
+                 ==>
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+70                 case (hold_nb_q)
+                   -1-  
+71                   3'd1:    k4 = 4'b0001;
+                     ==>
+72                   3'd2:    k4 = 4'b0011;
+                     ==>
+73                   3'd3:    k4 = 4'b0111;
+                     ==>
+74                   default: k4 = 4'b1111;
+                     ==>
+
+Branches:
+
+-1-     Status  
+3'b1    Covered 
+3'd2    Covered 
+3'd3    Covered 
+default Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_mux
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.10  97.50  84.21  88.95 --      93.75 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.10  97.50  84.21  88.95 --      93.75 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+ 91.10  97.50  84.21  88.95 --      93.75 --     input_mux 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 92.03 --     --      92.03 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : crc_sva
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.24  85.71 --      99.12 --     --      88.89 
+
+Source File(s) : 
+
+/home/synp11/crc_accel/tb/sva/crc_sva.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
+ 91.24  85.71 --      99.12 --     --      88.89 tb_top.dut.u_crc_sva 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : crc_sva
+
+             Line No.   Total   Covered  Percent
+TOTAL                        7        6    85.71
+ROUTINE            46        7        6    85.71
+
+45                          bit seen_zero;
+46         1/1              seen_zero = 1'b0;
+47         1/1              for (int i = 0; i < NB; i++) begin
+48         2/2                if (!k[i])          seen_zero = 1'b1;
+49         1/2     ==>        else if (seen_zero) return 1'b0;
+                        MISSING_ELSE
+50                          end
+51         1/1              return 1'b1;
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : crc_sva
+                Total Covered Percent 
+Totals          29    26      89.66   
+Total Bits      456   452     99.12   
+Total Bits 0->1 228   227     99.56   
+Total Bits 1->0 228   225     98.68   
+
+                              
+Ports          29  26  89.66  
+Port Bits      456 452 99.12  
+Port Bits 0->1 228 227 99.56  
+Port Bits 1->0 228 225 98.68  
+
+Port Details
+                        Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                     Yes    Yes         Yes         INPUT     
+rst_n                   No     No          Yes         INPUT     
+psel                    Yes    Yes         Yes         INPUT     
+penable                 Yes    Yes         Yes         INPUT     
+pwrite                  Yes    Yes         Yes         INPUT     
+paddr[5:0]              Yes    Yes         Yes         INPUT     
+pwdata[31:0]            Yes    Yes         Yes         INPUT     
+pready                  No     No          No          INPUT     
+pslverr                 Yes    Yes         Yes         INPUT     
+s_axis_tvalid           Yes    Yes         Yes         INPUT     
+s_axis_tready           Yes    Yes         Yes         INPUT     
+s_axis_tdata[31:0]      Yes    Yes         Yes         INPUT     
+s_axis_tkeep[0]         No     No          Yes         INPUT     
+s_axis_tkeep[3:1]       Yes    Yes         Yes         INPUT     
+s_axis_tlast            Yes    Yes         Yes         INPUT     
+fifo_full               Yes    Yes         Yes         INPUT     
+fifo_empty              Yes    Yes         Yes         INPUT     
+fifo_wr_en              Yes    Yes         Yes         INPUT     
+fifo_rd_en              Yes    Yes         Yes         INPUT     
+fsm_state[1:0]          Yes    Yes         Yes         INPUT     
+done_q                  Yes    Yes         Yes         INPUT     
+cfg_custom.xorout[31:0] Yes    Yes         Yes         INPUT     
+cfg_custom.init[31:0]   Yes    Yes         Yes         INPUT     
+cfg_custom.poly[31:0]   Yes    Yes         Yes         INPUT     
+cfg_custom.refout       Yes    Yes         Yes         INPUT     
+cfg_custom.refin        Yes    Yes         Yes         INPUT     
+cfg_custom.crc_w[1:0]   Yes    Yes         Yes         INPUT     
+cfg_algo                Yes    Yes         Yes         INPUT     
+cfg_preset[3:0]         Yes    Yes         Yes         INPUT     
+pkt_len[31:0]           Yes    Yes         Yes         INPUT     
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : crc_sva
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       13    13        100.00  12                92.31   
+Cover properties 5     5         100.00  4                 80.00   
+Cover sequences  0     0                 0                         
+Total            18    18        100.00  16                88.89   
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                     Attempts Real Successes Failures Incomplete 
+a_apb_access_ends        168518   82993          0        0          
+a_apb_penable_needs_psel 168518   82993          0        0          
+a_apb_setup_then_access  168518   82993          0        0          
+a_apb_stable_while_wait  168518   0              0        0          
+a_axis_full_non_last     168518   70490          0        0          
+a_axis_hold              168518   875            0        0          
+a_axis_keep_contig       168518   71111          0        0          
+a_axis_keep_nonzero      168518   71111          0        0          
+a_cfg_locked             168518   145952         0        0          
+a_done_only_idle         168518   10380          0        0          
+a_fifo_no_overflow       168518   70236          0        0          
+a_fifo_no_underflow      168518   70212          0        0          
+a_pslverr_in_access      168518   36             0        0          
+
+
+-------------------------------------------------------------------------------
+
+Cover Directives for Properties: Details
+
+Name             Attempts Matches Incomplete 
+c_apb_wait_state 168518   0       0          
+c_axis_stall     168518   875     0          
+c_fifo_full      168518   875     0          
+c_partial_last   168518   470     0          
+c_pslverr        168518   36      0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_crc_sva
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.24  85.71 --      99.12 --     --      88.89 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.24  85.71 --      99.12 --     --      88.89 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
+ 91.24  85.71 --      99.12 --     --      88.89 crc_sva 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 92.03 --     --      92.03 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : tb_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.67 100.00 --      83.33 --     --     --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/tb/uvm/tb_top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 91.67 100.00 --      83.33 --     --     --     tb_top 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : tb_top
+
+             Line No.   Total   Covered  Percent
+TOTAL                       10       10   100.00
+ALWAYS             16        2        2   100.00
+INITIAL            19        5        5   100.00
+INITIAL            51        3        3   100.00
+
+15                      
+16         2/2            always #5 clk = ~clk;                      // 100 MHz
+17                      
+18                        initial begin
+19         1/1              rst_n = 1'b0;
+20         3/3              repeat (10) @(posedge clk);
+                        REPEAT_FALSE
+21         1/1              rst_n <= 1'b1;
+22                        end
+23                      
+24                        apb_if                       apb_vif  (.clk(clk), .rst_n(rst_n));
+25                        axis_if #(.DATA_W(crc_uvm_pkg::DW)) axis_vif (.clk(clk), .rst_n(rst_n));
+26                        logic                        irq;
+27                      
+28                        crc_accelerator_top #(
+29                          .DATA_W     (crc_uvm_pkg::DW),
+30                          .FIFO_DEPTH (crc_uvm_pkg::FIFO_DEPTH)
+31                        ) dut (
+32                          .clk           (clk),
+33                          .rst_n         (rst_n),
+34                          .psel          (apb_vif.psel),
+35                          .penable       (apb_vif.penable),
+36                          .pwrite        (apb_vif.pwrite),
+37                          .paddr         (apb_vif.paddr),
+38                          .pwdata        (apb_vif.pwdata),
+39                          .prdata        (apb_vif.prdata),
+40                          .pready        (apb_vif.pready),
+41                          .pslverr       (apb_vif.pslverr),
+42                          .s_axis_tvalid (axis_vif.tvalid),
+43                          .s_axis_tready (axis_vif.tready),
+44                          .s_axis_tdata  (axis_vif.tdata),
+45                          .s_axis_tkeep  (axis_vif.tkeep),
+46                          .s_axis_tlast  (axis_vif.tlast),
+47                          .irq           (irq)
+48                        );
+49                      
+50                        initial begin
+51         1/1              uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
+52         1/1              uvm_config_db#(virtual axis_if #(crc_uvm_pkg::DW))::set(null, "*", "axis_vif", axis_vif);
+53         1/1              run_test();
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : tb_top
+                Total Covered Percent 
+Totals          3     2       66.67   
+Total Bits      6     5       83.33   
+Total Bits 0->1 3     3       100.00  
+Total Bits 1->0 3     2       66.67   
+
+                            
+Signals          3 2 66.67  
+Signal Bits      6 5 83.33  
+Signal Bits 0->1 3 3 100.00 
+Signal Bits 1->0 3 2 66.67  
+
+Signal Details
+      Toggle Toggle 1->0 Toggle 0->1 
+clk   Yes    Yes         Yes         
+rst_n No     No          Yes         
+irq   Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.67 100.00 --      83.33 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 92.32  98.57  90.76  92.19  85.71  97.78  88.89 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 91.67 100.00 --      83.33 --     --     --     tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 98.05 --     --      98.05 --     --     --     apb_vif  
+ 97.56 --     --      97.56 --     --     --     axis_vif 
+ 92.26  98.50  90.76  91.90  85.71  97.78  88.89 dut      
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : crc_accelerator_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 92.03 --     --      92.03 --     --     --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/rtl/crc_accelerator_top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 92.03 --     --      92.03 --     --     --     tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : crc_accelerator_top
+                Total Covered Percent 
+Totals          61    51      83.61   
+Total Bits      1230  1132    92.03   
+Total Bits 0->1 615   567     92.20   
+Total Bits 1->0 615   565     91.87   
+
+                              
+Ports          16  13  81.25  
+Port Bits      234 230 98.29  
+Port Bits 0->1 117 116 99.15  
+Port Bits 1->0 117 114 97.44  
+
+                                
+Signals          45  38  84.44  
+Signal Bits      996 902 90.56  
+Signal Bits 0->1 498 451 90.56  
+Signal Bits 1->0 498 451 90.56  
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst_n              No     No          Yes         INPUT     
+psel               Yes    Yes         Yes         INPUT     
+penable            Yes    Yes         Yes         INPUT     
+pwrite             Yes    Yes         Yes         INPUT     
+paddr[5:0]         Yes    Yes         Yes         INPUT     
+pwdata[31:0]       Yes    Yes         Yes         INPUT     
+prdata[31:0]       Yes    Yes         Yes         OUTPUT    
+pready             No     No          No          OUTPUT    
+pslverr            Yes    Yes         Yes         OUTPUT    
+s_axis_tvalid      Yes    Yes         Yes         INPUT     
+s_axis_tready      Yes    Yes         Yes         OUTPUT    
+s_axis_tdata[31:0] Yes    Yes         Yes         INPUT     
+s_axis_tkeep[0]    No     No          Yes         INPUT     
+s_axis_tkeep[3:1]  Yes    Yes         Yes         INPUT     
+s_axis_tlast       Yes    Yes         Yes         INPUT     
+irq                Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                        Toggle Toggle 1->0 Toggle 0->1 
+ctrl_enable             Yes    Yes         Yes         
+ctrl_src_sel            Yes    Yes         Yes         
+ctrl_irq_en             Yes    Yes         Yes         
+start_pulse             Yes    Yes         Yes         
+soft_rst_pulse          Yes    Yes         Yes         
+cfg_algo                Yes    Yes         Yes         
+cfg_preset[3:0]         Yes    Yes         Yes         
+cfg_custom.xorout[31:0] Yes    Yes         Yes         
+cfg_custom.init[31:0]   Yes    Yes         Yes         
+cfg_custom.poly[31:0]   Yes    Yes         Yes         
+cfg_custom.refout       Yes    Yes         Yes         
+cfg_custom.refin        Yes    Yes         Yes         
+cfg_custom.crc_w[1:0]   Yes    Yes         Yes         
+cfg_eff.xorout[31:0]    Yes    Yes         Yes         
+cfg_eff.init[31:0]      Yes    Yes         Yes         
+cfg_eff.poly[31:0]      Yes    Yes         Yes         
+cfg_eff.refout          Yes    Yes         Yes         
+cfg_eff.refin           Yes    Yes         Yes         
+cfg_eff.crc_w[1:0]      Yes    Yes         Yes         
+pkt_len[31:0]           Yes    Yes         Yes         
+pkt_len_zero            No     Yes         No          
+dat_wr                  Yes    Yes         Yes         
+dat_wdata[31:0]         Yes    Yes         Yes         
+apb_hold_free           No     No          No          
+apb_data_ok             Yes    Yes         Yes         
+busy                    Yes    Yes         Yes         
+done_set                Yes    Yes         Yes         
+crc_result[31:0]        Yes    Yes         Yes         
+cycle_count[9:0]        Yes    Yes         Yes         
+cycle_count[31:10]      No     No          No          
+byte_count[10:0]        Yes    Yes         Yes         
+byte_count[31:11]       No     No          No          
+fsm_state[1:0]          Yes    Yes         Yes         
+fifo_wr_en              Yes    Yes         Yes         
+fifo_rd_en              Yes    Yes         Yes         
+fifo_full               Yes    Yes         Yes         
+fifo_empty              Yes    Yes         Yes         
+fifo_wr_data[31:0]      Yes    Yes         Yes         
+fifo_wr_data[32]        No     No          Yes         
+fifo_wr_data[36:33]     Yes    Yes         Yes         
+fifo_rd_data[31:0]      Yes    Yes         Yes         
+fifo_rd_data[32]        No     No          No          
+fifo_rd_data[36:33]     Yes    Yes         Yes         
+beat_valid              Yes    Yes         Yes         
+beat_last               Yes    Yes         Yes         
+beat_data[31:0]         Yes    Yes         Yes         
+beat_keep[0]            No     No          No          
+beat_keep[3:1]          Yes    Yes         Yes         
+eng_ready               Yes    Yes         Yes         
+eng_load                Yes    Yes         Yes         
+eng_beat_en             Yes    Yes         Yes         
+eng_finalize            Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 92.03 --     --      92.03 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 92.26  98.50  90.76  91.90  85.71  97.78  88.89 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+ 92.03 --     --      92.03 --     --     --     crc_accelerator_top 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 91.67 100.00 --      83.33 --     --     --     tb_top 
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+ 99.37 --     100.00  98.73 --     --     --     u_axis_rx 
+ 91.24  85.71 --      99.12 --     --      88.89 u_crc_sva 
+ 99.56 100.00 100.00  98.25 --     100.00 --     u_engine  
+ 93.92 100.00  77.78  97.89 --     100.00 --     u_fifo    
+ 85.38  97.30 100.00  49.44  85.71  94.44 --     u_fsm     
+ 91.10  97.50  84.21  88.95 --      93.75 --     u_mux     
+ 95.16 100.00  90.48  90.17 --     100.00 --     u_regs    
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : sync_fifo
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.92 100.00  77.78  97.89 --     100.00 --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/rtl/sync_fifo.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME              
+ 93.92 100.00  77.78  97.89 --     100.00 --     tb_top.dut.u_fifo 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : sync_fifo
+
+             Line No.   Total   Covered  Percent
+TOTAL                       12       12   100.00
+ALWAYS             36       10       10   100.00
+ALWAYS             50        2        2   100.00
+
+35                        always_ff @(posedge clk or negedge rst_n) begin
+36         1/1              if (!rst_n) begin
+37         1/1                wptr <= '0;
+38         1/1                rptr <= '0;
+39         1/1              end else if (flush) begin
+40         1/1                wptr <= '0;
+41         1/1                rptr <= '0;
+42                          end else begin
+43         2/2                if (do_wr) wptr <= wptr + 1'b1;
+                        MISSING_ELSE
+44         2/2                if (do_rd) rptr <= rptr + 1'b1;
+                        MISSING_ELSE
+45                          end
+46                        end
+47                      
+48                        // storage (no reset needed)
+49                        always_ff @(posedge clk) begin
+50         2/2              if (do_wr && !flush) mem[wptr[AW-1:0]] <= wr_data;
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : sync_fifo
+
+               Total   Covered  Percent
+Conditions          9        7    77.78
+Logical             9        7    77.78
+Non-Logical         0        0
+Event               0        0
+
+ LINE       50
+ EXPRESSION (do_wr && ((!flush)))
+             --1--    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       31
+ EXPRESSION (wr_en && ((!full)))
+             --1--    ----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       32
+ EXPRESSION (rd_en && ((!empty)))
+             --1--    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : sync_fifo
+                Total Covered Percent 
+Totals          14    11      78.57   
+Total Bits      190   186     97.89   
+Total Bits 0->1 95    94      98.95   
+Total Bits 1->0 95    92      96.84   
+
+                              
+Ports          10  7   70.00  
+Port Bits      170 166 97.65  
+Port Bits 0->1 85  84  98.82  
+Port Bits 1->0 85  82  96.47  
+
+                              
+Signals          4  4  100.00 
+Signal Bits      20 20 100.00 
+Signal Bits 0->1 10 10 100.00 
+Signal Bits 1->0 10 10 100.00 
+
+Port Details
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk            Yes    Yes         Yes         INPUT     
+rst_n          No     No          Yes         INPUT     
+flush          Yes    Yes         Yes         INPUT     
+wr_en          Yes    Yes         Yes         INPUT     
+wr_data[31:0]  Yes    Yes         Yes         INPUT     
+wr_data[32]    No     No          Yes         INPUT     
+wr_data[36:33] Yes    Yes         Yes         INPUT     
+rd_en          Yes    Yes         Yes         INPUT     
+rd_data[31:0]  Yes    Yes         Yes         OUTPUT    
+rd_data[32]    No     No          No          OUTPUT    
+rd_data[36:33] Yes    Yes         Yes         OUTPUT    
+full           Yes    Yes         Yes         OUTPUT    
+empty          Yes    Yes         Yes         OUTPUT    
+count[3:0]     Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+          Toggle Toggle 1->0 Toggle 0->1 
+wptr[3:0] Yes    Yes         Yes         
+rptr[3:0] Yes    Yes         Yes         
+do_wr     Yes    Yes         Yes         
+do_rd     Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : sync_fifo
+         Line No. Total Covered Percent 
+Branches          8     8       100.00  
+IF       36       6     6       100.00  
+IF       50       2     2       100.00  
+
+
+36             if (!rst_n) begin
+               -1-  
+37               wptr <= '0;
+                 ==>
+38               rptr <= '0;
+39             end else if (flush) begin
+                        -2-  
+40               wptr <= '0;
+                 ==>
+41               rptr <= '0;
+42             end else begin
+43               if (do_wr) wptr <= wptr + 1'b1;
+                 -3-  
+                 ==>
+                 MISSING_ELSE
+                 ==>
+44               if (do_rd) rptr <= rptr + 1'b1;
+                 -4-  
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- -2- -3- -4- Status  
+1   -   -   -   Covered 
+0   1   -   -   Covered 
+0   0   1   -   Covered 
+0   0   0   -   Covered 
+0   0   -   1   Covered 
+0   0   -   0   Covered 
+
+
+50             if (do_wr && !flush) mem[wptr[AW-1:0]] <= wr_data;
+               -1-  
+               ==>
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_fifo
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.92 100.00  77.78  97.89 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.92 100.00  77.78  97.89 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+ 93.92 100.00  77.78  97.89 --     100.00 --     sync_fifo 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 92.03 --     --      92.03 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : apb_regs
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 95.16 100.00  90.48  90.17 --     100.00 --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/rtl/apb_regs.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME              
+ 95.16 100.00  90.48  90.17 --     100.00 --     tb_top.dut.u_regs 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : apb_regs
+
+             Line No.   Total   Covered  Percent
+TOTAL                       65       65   100.00
+ALWAYS            101       51       51   100.00
+ALWAYS            177       14       14   100.00
+
+100                       always_ff @(posedge clk or negedge rst_n) begin
+101        1/1              if (!rst_n) begin
+102        1/1                ctrl_enable    <= 1'b0;
+103        1/1                ctrl_src_sel   <= 1'b0;
+104        1/1                ctrl_irq_en    <= 1'b0;
+105        1/1                start_pulse    <= 1'b0;
+106        1/1                soft_rst_pulse <= 1'b0;
+107        1/1                cfg_algo       <= 1'b0;
+108        1/1                crc_w_q        <= CRCW_8;
+109        1/1                refin_q        <= 1'b0;
+110        1/1                refout_q       <= 1'b0;
+111        1/1                cfg_preset     <= PRESET_CUSTOM;
+112        1/1                poly_q         <= RST_POLY;
+113        1/1                init_q         <= RST_INIT;
+114        1/1                xorout_q       <= RST_XOROUT;
+115        1/1                pkt_len        <= '0;
+116        1/1                done_q         <= 1'b0;
+117        1/1                err_q          <= 1'b0;
+118                         end else begin
+119        1/1                start_pulse    <= 1'b0;
+120        1/1                soft_rst_pulse <= 1'b0;
+121                     
+122        1/1                if (wr_ok) begin
+123        1/1                  case (paddr)
+124                               ADDR_CTRL: begin
+125        1/1                      ctrl_enable <= pwdata[0];
+126        1/1                      ctrl_irq_en <= pwdata[4];
+127        2/2                      if (!busy) ctrl_src_sel <= pwdata[3];
+                        MISSING_ELSE
+128        2/2                      if (pwdata[2])                            soft_rst_pulse <= 1'b1;
+129        2/2                      else if (pwdata[1] && pwdata[0] && !busy) start_pulse    <= 1'b1;
+                        MISSING_ELSE
+130                               end
+131                               ADDR_CFG: begin
+132        1/1                      cfg_algo   <= pwdata[0];
+133        1/1                      crc_w_q    <= pwdata[2:1];
+134        1/1                      refin_q    <= pwdata[3];
+135        1/1                      refout_q   <= pwdata[4];
+136        1/1                      cfg_preset <= pwdata[8:5];
+137                               end
+138        1/1                    ADDR_POLY:    poly_q   <= pwdata;
+139        1/1                    ADDR_INIT:    init_q   <= pwdata;
+140        1/1                    ADDR_XOROUT:  xorout_q <= pwdata;
+141        1/1                    ADDR_PKT_LEN: pkt_len  <= pwdata;
+142        1/1                    default: ;   // DATA_IN handled by input_mux; RO registers ignore writes
+143                             endcase
+144                           end
+                        MISSING_ELSE
+145                     
+146                           // STATUS.DONE: set by FINAL, cleared by W1C, START or soft reset
+147        1/1                if (done_set)
+148        1/1                  done_q <= 1'b1;
+149        1/1                else if (soft_rst_pulse || start_pulse)
+150        1/1                  done_q <= 1'b0;
+151        1/1                else if (wr_ok && (paddr == ADDR_STATUS) && pwdata[1])
+152        1/1                  done_q <= 1'b0;
+                        MISSING_ELSE
+153                     
+154                           // STATUS.ERR: set by any PSLVERR, cleared by W1C or soft reset
+155        1/1                if (pslverr)
+156        1/1                  err_q <= 1'b1;
+157        1/1                else if (soft_rst_pulse)
+158        1/1                  err_q <= 1'b0;
+159        1/1                else if (wr_ok && (paddr == ADDR_STATUS) && pwdata[4])
+160        1/1                  err_q <= 1'b0;
+                        MISSING_ELSE
+161                         end
+162                       end
+163                     
+164                       assign cfg_custom = '{crc_w:  crc_w_q,
+165                                             refin:  refin_q,
+166                                             refout: refout_q,
+167                                             poly:   poly_q,
+168                                             init:   init_q,
+169                                             xorout: xorout_q};
+170                     
+171                       assign irq = ctrl_irq_en && done_q;
+172                     
+173                       // ---------------------------------------------------------------------------
+174                       // Read mux
+175                       // ---------------------------------------------------------------------------
+176                       always_comb begin
+177        1/1              case (paddr)
+178        1/1                ADDR_CTRL:        prdata = {27'h0, ctrl_irq_en, ctrl_src_sel, 2'b00, ctrl_enable};
+179        1/1                ADDR_CFG:         prdata = {23'h0, cfg_preset, refout_q, refin_q, crc_w_q, cfg_algo};
+180        1/1                ADDR_POLY:        prdata = poly_q;
+181        1/1                ADDR_INIT:        prdata = init_q;
+182        1/1                ADDR_XOROUT:      prdata = xorout_q;
+183        1/1                ADDR_PKT_LEN:     prdata = pkt_len;
+184        1/1                ADDR_DATA_IN:     prdata = 32'h0;            // write-only
+185        1/1                ADDR_CRC_RESULT:  prdata = crc_result;
+186        1/1                ADDR_STATUS:      prdata = {27'h0, err_q, fifo_full, fifo_empty, done_q, busy};
+187        1/1                ADDR_CYCLE_COUNT: prdata = cycle_count;
+188        1/1                ADDR_BYTE_COUNT:  prdata = byte_count;
+189        1/1                ADDR_IP_INFO:     prdata = {8'h00, 8'(FIFO_DEPTH), 8'(DATA_W), IP_VERSION};
+190        1/1                default:          prdata = 32'h0;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : apb_regs
+
+               Total   Covered  Percent
+Conditions         63       57    90.48
+Logical            63       57    90.48
+Non-Logical         0        0
+Event               0        0
+
+ LINE       129
+ EXPRESSION (pwdata[1] && pwdata[0] && ((!busy)))
+             ----1----    ----2----    ----3----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       149
+ EXPRESSION (soft_rst_pulse || start_pulse)
+             -------1------    -----2-----
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       151
+ EXPRESSION (wr_ok && (paddr == crc_accel_pkg::ADDR_STATUS) && pwdata[1])
+             --1--    ------------------2------------------    ----3----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       159
+ EXPRESSION (wr_ok && (paddr == crc_accel_pkg::ADDR_STATUS) && pwdata[4])
+             --1--    ------------------2------------------    ----3----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       76
+ EXPRESSION (psel && penable)
+             --1-    ---2---
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       77
+ EXPRESSION ((paddr[1:0] == 2'b0) && (paddr <= crc_accel_pkg::ADDR_LAST))
+             ----------1---------    -----------------2-----------------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       79
+ EXPRESSION 
+ Number  Term
+      1  (paddr == crc_accel_pkg::ADDR_CFG) || 
+      2  (paddr == crc_accel_pkg::ADDR_POLY) || 
+      3  (paddr == crc_accel_pkg::ADDR_INIT) || 
+      4  (paddr == crc_accel_pkg::ADDR_XOROUT) || 
+      5  (paddr == crc_accel_pkg::ADDR_PKT_LEN))
+
+-1- -2- -3- -4- -5- Status
+ 0   0   0   0   0  Covered
+ 0   0   0   0   1  Covered
+ 0   0   0   1   0  Covered
+ 0   0   1   0   0  Covered
+ 0   1   0   0   0  Covered
+ 1   0   0   0   0  Covered
+
+ LINE       84
+ EXPRESSION ( ! (access && pwrite && addr_ok && is_data_in && apb_data_ok && ((!apb_hold_free))) )
+                ----------------------------------------1---------------------------------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       84
+ SUB-EXPRESSION (access && pwrite && addr_ok && is_data_in && apb_data_ok && ((!apb_hold_free)))
+                 ---1--    ---2--    ---3---    -----4----    -----5-----    ---------6--------
+
+-1- -2- -3- -4- -5- -6- Status
+ 0   1   1   1   1   1  Not Covered
+ 1   0   1   1   1   1  Not Covered
+ 1   1   0   1   1   1  Not Covered
+ 1   1   1   0   1   1  Not Covered
+ 1   1   1   1   0   1  Covered
+ 1   1   1   1   1   0  Covered
+ 1   1   1   1   1   1  Covered
+
+ LINE       87
+ EXPRESSION (((!addr_ok)) || (pwrite && is_cfg_reg && busy) || (pwrite && is_data_in && ((!apb_data_ok))))
+             ------1-----    ---------------2--------------    ---------------------3--------------------
+
+-1- -2- -3- Status
+ 0   0   0  Covered
+ 0   0   1  Covered
+ 0   1   0  Covered
+ 1   0   0  Covered
+
+ LINE       87
+ SUB-EXPRESSION (pwrite && is_cfg_reg && busy)
+                 ---1--    -----2----    --3-
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       87
+ SUB-EXPRESSION (pwrite && is_data_in && ((!apb_data_ok)))
+                 ---1--    -----2----    --------3-------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       91
+ EXPRESSION (access && pready && err)
+             ---1--    ---2--    -3-
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Not Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       92
+ EXPRESSION (access && pready && pwrite && ((!err)))
+             ---1--    ---2--    ---3--    ----4---
+
+-1- -2- -3- -4- Status
+ 0   1   1   1  Covered
+ 1   0   1   1  Covered
+ 1   1   0   1  Covered
+ 1   1   1   0  Covered
+ 1   1   1   1  Covered
+
+ LINE       94
+ EXPRESSION (wr_ok && is_data_in)
+             --1--    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       171
+ EXPRESSION (ctrl_irq_en && done_q)
+             -----1-----    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : apb_regs
+                Total Covered Percent 
+Totals          50    45      90.00   
+Total Bits      926   835     90.17   
+Total Bits 0->1 463   418     90.28   
+Total Bits 1->0 463   417     90.06   
+
+                              
+Ports          36  31  86.11  
+Port Bits      710 619 87.18  
+Port Bits 0->1 355 310 87.32  
+Port Bits 1->0 355 309 87.04  
+
+                                
+Signals          14  14  100.00 
+Signal Bits      216 216 100.00 
+Signal Bits 0->1 108 108 100.00 
+Signal Bits 1->0 108 108 100.00 
+
+Port Details
+                        Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                     Yes    Yes         Yes         INPUT     
+rst_n                   No     No          Yes         INPUT     
+psel                    Yes    Yes         Yes         INPUT     
+penable                 Yes    Yes         Yes         INPUT     
+pwrite                  Yes    Yes         Yes         INPUT     
+paddr[5:0]              Yes    Yes         Yes         INPUT     
+pwdata[31:0]            Yes    Yes         Yes         INPUT     
+prdata[31:0]            Yes    Yes         Yes         OUTPUT    
+pready                  No     No          No          OUTPUT    
+pslverr                 Yes    Yes         Yes         OUTPUT    
+ctrl_enable             Yes    Yes         Yes         OUTPUT    
+ctrl_src_sel            Yes    Yes         Yes         OUTPUT    
+ctrl_irq_en             Yes    Yes         Yes         OUTPUT    
+start_pulse             Yes    Yes         Yes         OUTPUT    
+soft_rst_pulse          Yes    Yes         Yes         OUTPUT    
+cfg_algo                Yes    Yes         Yes         OUTPUT    
+cfg_preset[3:0]         Yes    Yes         Yes         OUTPUT    
+cfg_custom.xorout[31:0] Yes    Yes         Yes         OUTPUT    
+cfg_custom.init[31:0]   Yes    Yes         Yes         OUTPUT    
+cfg_custom.poly[31:0]   Yes    Yes         Yes         OUTPUT    
+cfg_custom.refout       Yes    Yes         Yes         OUTPUT    
+cfg_custom.refin        Yes    Yes         Yes         OUTPUT    
+cfg_custom.crc_w[1:0]   Yes    Yes         Yes         OUTPUT    
+pkt_len[31:0]           Yes    Yes         Yes         OUTPUT    
+dat_wr                  Yes    Yes         Yes         OUTPUT    
+dat_wdata[31:0]         Yes    Yes         Yes         OUTPUT    
+busy                    Yes    Yes         Yes         INPUT     
+done_set                Yes    Yes         Yes         INPUT     
+fifo_empty              Yes    Yes         Yes         INPUT     
+fifo_full               Yes    Yes         Yes         INPUT     
+crc_result[31:0]        Yes    Yes         Yes         INPUT     
+cycle_count[9:0]        Yes    Yes         Yes         INPUT     
+cycle_count[31:10]      No     No          No          INPUT     
+byte_count[10:0]        Yes    Yes         Yes         INPUT     
+byte_count[31:11]       No     No          No          INPUT     
+apb_hold_free           No     No          No          INPUT     
+apb_data_ok             Yes    Yes         Yes         INPUT     
+irq                     Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+               Toggle Toggle 1->0 Toggle 0->1 
+access         Yes    Yes         Yes         
+addr_ok        Yes    Yes         Yes         
+is_cfg_reg     Yes    Yes         Yes         
+is_data_in     Yes    Yes         Yes         
+err            Yes    Yes         Yes         
+wr_ok          Yes    Yes         Yes         
+done_q         Yes    Yes         Yes         
+err_q          Yes    Yes         Yes         
+crc_w_q[1:0]   Yes    Yes         Yes         
+refin_q        Yes    Yes         Yes         
+refout_q       Yes    Yes         Yes         
+poly_q[31:0]   Yes    Yes         Yes         
+init_q[31:0]   Yes    Yes         Yes         
+xorout_q[31:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : apb_regs
+         Line No. Total Covered Percent 
+Branches          34    34      100.00  
+IF       101      21    21      100.00  
+CASE     177      13    13      100.00  
+
+
+101            if (!rst_n) begin
+               -1-  
+102              ctrl_enable    <= 1'b0;
+                 ==>
+103              ctrl_src_sel   <= 1'b0;
+104              ctrl_irq_en    <= 1'b0;
+105              start_pulse    <= 1'b0;
+106              soft_rst_pulse <= 1'b0;
+107              cfg_algo       <= 1'b0;
+108              crc_w_q        <= CRCW_8;
+109              refin_q        <= 1'b0;
+110              refout_q       <= 1'b0;
+111              cfg_preset     <= PRESET_CUSTOM;
+112              poly_q         <= RST_POLY;
+113              init_q         <= RST_INIT;
+114              xorout_q       <= RST_XOROUT;
+115              pkt_len        <= '0;
+116              done_q         <= 1'b0;
+117              err_q          <= 1'b0;
+118            end else begin
+119              start_pulse    <= 1'b0;
+120              soft_rst_pulse <= 1'b0;
+121        
+122              if (wr_ok) begin
+                 -2-  
+123                case (paddr)
+                   -3-  
+124                  ADDR_CTRL: begin
+125                    ctrl_enable <= pwdata[0];
+126                    ctrl_irq_en <= pwdata[4];
+127                    if (!busy) ctrl_src_sel <= pwdata[3];
+                       -4-  
+                       ==>
+                       MISSING_ELSE
+                       ==>
+128                    if (pwdata[2])                            soft_rst_pulse <= 1'b1;
+                       -5-  
+                       ==>
+129                    else if (pwdata[1] && pwdata[0] && !busy) start_pulse    <= 1'b1;
+                            -6-  
+                       ==>
+                       MISSING_ELSE
+                       ==>
+130                  end
+131                  ADDR_CFG: begin
+132                    cfg_algo   <= pwdata[0];
+                       ==>
+133                    crc_w_q    <= pwdata[2:1];
+134                    refin_q    <= pwdata[3];
+135                    refout_q   <= pwdata[4];
+136                    cfg_preset <= pwdata[8:5];
+137                  end
+138                  ADDR_POLY:    poly_q   <= pwdata;
+                     ==>
+139                  ADDR_INIT:    init_q   <= pwdata;
+                     ==>
+140                  ADDR_XOROUT:  xorout_q <= pwdata;
+                     ==>
+141                  ADDR_PKT_LEN: pkt_len  <= pwdata;
+                     ==>
+142                  default: ;   // DATA_IN handled by input_mux; RO registers ignore writes
+                     ==>
+143                endcase
+144              end
+                 MISSING_ELSE
+                 ==>
+145        
+146              // STATUS.DONE: set by FINAL, cleared by W1C, START or soft reset
+147              if (done_set)
+                 -7-  
+148                done_q <= 1'b1;
+                   ==>
+149              else if (soft_rst_pulse || start_pulse)
+                      -8-  
+150                done_q <= 1'b0;
+                   ==>
+151              else if (wr_ok && (paddr == ADDR_STATUS) && pwdata[1])
+                      -9-  
+152                done_q <= 1'b0;
+                   ==>
+                   MISSING_ELSE
+                   ==>
+153        
+154              // STATUS.ERR: set by any PSLVERR, cleared by W1C or soft reset
+155              if (pslverr)
+                 -10-  
+156                err_q <= 1'b1;
+                   ==>
+157              else if (soft_rst_pulse)
+                      -11-  
+158                err_q <= 1'b0;
+                   ==>
+159              else if (wr_ok && (paddr == ADDR_STATUS) && pwdata[4])
+                      -12-  
+160                err_q <= 1'b0;
+                   ==>
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- -2- -3-                          -4- -5- -6- -7- -8- -9- -10- -11- -12- Status  
+1   -   -                            -   -   -   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_CTRL     1   -   -   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_CTRL     0   -   -   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_CTRL     -   1   -   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_CTRL     -   0   1   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_CTRL     -   0   0   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_CFG      -   -   -   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_POLY     -   -   -   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_INIT     -   -   -   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_XOROUT   -   -   -   -   -   -   -    -    -    Covered 
+0   1   crc_accel_pkg::ADDR_PKT_LEN  -   -   -   -   -   -   -    -    -    Covered 
+0   1   default                      -   -   -   -   -   -   -    -    -    Covered 
+0   0   -                            -   -   -   -   -   -   -    -    -    Covered 
+0   -   -                            -   -   -   1   -   -   -    -    -    Covered 
+0   -   -                            -   -   -   0   1   -   -    -    -    Covered 
+0   -   -                            -   -   -   0   0   1   -    -    -    Covered 
+0   -   -                            -   -   -   0   0   0   -    -    -    Covered 
+0   -   -                            -   -   -   -   -   -   1    -    -    Covered 
+0   -   -                            -   -   -   -   -   -   0    1    -    Covered 
+0   -   -                            -   -   -   -   -   -   0    0    1    Covered 
+0   -   -                            -   -   -   -   -   -   0    0    0    Covered 
+
+
+177            case (paddr)
+               -1-  
+178              ADDR_CTRL:        prdata = {27'h0, ctrl_irq_en, ctrl_src_sel, 2'b00, ctrl_enable};
+                 ==>
+179              ADDR_CFG:         prdata = {23'h0, cfg_preset, refout_q, refin_q, crc_w_q, cfg_algo};
+                 ==>
+180              ADDR_POLY:        prdata = poly_q;
+                 ==>
+181              ADDR_INIT:        prdata = init_q;
+                 ==>
+182              ADDR_XOROUT:      prdata = xorout_q;
+                 ==>
+183              ADDR_PKT_LEN:     prdata = pkt_len;
+                 ==>
+184              ADDR_DATA_IN:     prdata = 32'h0;            // write-only
+                 ==>
+185              ADDR_CRC_RESULT:  prdata = crc_result;
+                 ==>
+186              ADDR_STATUS:      prdata = {27'h0, err_q, fifo_full, fifo_empty, done_q, busy};
+                 ==>
+187              ADDR_CYCLE_COUNT: prdata = cycle_count;
+                 ==>
+188              ADDR_BYTE_COUNT:  prdata = byte_count;
+                 ==>
+189              ADDR_IP_INFO:     prdata = {8'h00, 8'(FIFO_DEPTH), 8'(DATA_W), IP_VERSION};
+                 ==>
+190              default:          prdata = 32'h0;
+                 ==>
+
+Branches:
+
+-1-                              Status  
+crc_accel_pkg::ADDR_CTRL         Covered 
+crc_accel_pkg::ADDR_CFG          Covered 
+crc_accel_pkg::ADDR_POLY         Covered 
+crc_accel_pkg::ADDR_INIT         Covered 
+crc_accel_pkg::ADDR_XOROUT       Covered 
+crc_accel_pkg::ADDR_PKT_LEN      Covered 
+crc_accel_pkg::ADDR_DATA_IN      Covered 
+crc_accel_pkg::ADDR_CRC_RESULT   Covered 
+crc_accel_pkg::ADDR_STATUS       Covered 
+crc_accel_pkg::ADDR_CYCLE_COUNT  Covered 
+crc_accel_pkg::ADDR_BYTE_COUNT   Covered 
+crc_accel_pkg::ADDR_IP_INFO      Covered 
+default                          Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_regs
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 95.16 100.00  90.48  90.17 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 95.16 100.00  90.48  90.17 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 95.16 100.00  90.48  90.17 --     100.00 --     apb_regs 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 92.03 --     --      92.03 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : axis_if
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.56 --     --      97.56 --     --     --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/tb/uvm/axis_if.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
+ 97.56 --     --      97.56 --     --     --     tb_top.axis_vif 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : axis_if
+                Total Covered Percent 
+Totals          7     5       71.43   
+Total Bits      82    80      97.56   
+Total Bits 0->1 41    41      100.00  
+Total Bits 1->0 41    39      95.12   
+
+                          
+Ports          2 1 50.00  
+Port Bits      4 3 75.00  
+Port Bits 0->1 2 2 100.00 
+Port Bits 1->0 2 1 50.00  
+
+                              
+Signals          5  4  80.00  
+Signal Bits      78 77 98.72  
+Signal Bits 0->1 39 39 100.00 
+Signal Bits 1->0 39 38 97.44  
+
+Port Details
+      Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk   Yes    Yes         Yes         INPUT     
+rst_n No     No          Yes         INPUT     
+
+Signal Details
+            Toggle Toggle 1->0 Toggle 0->1 
+tvalid      Yes    Yes         Yes         
+tready      Yes    Yes         Yes         
+tdata[31:0] Yes    Yes         Yes         
+tkeep[0]    No     No          Yes         
+tkeep[3:1]  Yes    Yes         Yes         
+tlast       Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.axis_vif
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.56 --     --      97.56 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.56 --     --      97.56 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
+ 97.56 --     --      97.56 --     --     --     axis_if 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 91.67 100.00 --      83.33 --     --     --     tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : apb_if
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.05 --     --      98.05 --     --     --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/tb/uvm/apb_if.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME           
+ 98.05 --     --      98.05 --     --     --     tb_top.apb_vif 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : apb_if
+                Total Covered Percent 
+Totals          10    8       80.00   
+Total Bits      154   151     98.05   
+Total Bits 0->1 77    76      98.70   
+Total Bits 1->0 77    75      97.40   
+
+                          
+Ports          2 1 50.00  
+Port Bits      4 3 75.00  
+Port Bits 0->1 2 2 100.00 
+Port Bits 1->0 2 1 50.00  
+
+                                
+Signals          8   7   87.50  
+Signal Bits      150 148 98.67  
+Signal Bits 0->1 75  74  98.67  
+Signal Bits 1->0 75  74  98.67  
+
+Port Details
+      Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk   Yes    Yes         Yes         INPUT     
+rst_n No     No          Yes         INPUT     
+
+Signal Details
+             Toggle Toggle 1->0 Toggle 0->1 
+psel         Yes    Yes         Yes         
+penable      Yes    Yes         Yes         
+pwrite       Yes    Yes         Yes         
+paddr[5:0]   Yes    Yes         Yes         
+pwdata[31:0] Yes    Yes         Yes         
+prdata[31:0] Yes    Yes         Yes         
+pready       No     No          No          
+pslverr      Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.apb_vif
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.05 --     --      98.05 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.05 --     --      98.05 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 98.05 --     --      98.05 --     --     --     apb_if 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 91.67 100.00 --      83.33 --     --     --     tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : csum_unit
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.77 100.00 100.00  95.09 --     100.00 --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/rtl/csum_unit.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                       
+ 98.77 100.00 100.00  95.09 --     100.00 --     tb_top.dut.u_engine.u_csum 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : csum_unit
+
+             Line No.   Total   Covered  Percent
+TOTAL                       21       21   100.00
+ALWAYS             31       12       12   100.00
+ALWAYS             48        9        9   100.00
+
+30                        always_comb begin
+31         1/1              sum_c = {4'h0, acc_q};
+32         1/1              odd_c = odd_q;
+33         1/1              for (int i = 0; i < NB; i++) begin
+34         1/1                if (beat_keep[i]) begin
+35         2/2                  if (!odd_c) sum_c = sum_c + {4'h0, beat_data[8*i +: 8], 8'h00};
+36         1/1                  else        sum_c = sum_c + {12'h000, beat_data[8*i +: 8]};
+37         1/1                  odd_c = ~odd_c;
+38                            end
+                        MISSING_ELSE
+39                          end
+40                          // two end-around-carry folds bring the sum back to 16 bits
+41         1/1              sum_c = {4'h0, sum_c[15:0]} + {16'h0000, sum_c[19:16]};
+42         1/1              sum_c = {4'h0, sum_c[15:0]} + {16'h0000, sum_c[19:16]};
+43         1/1              acc_d = sum_c[15:0];
+44         1/1              odd_d = odd_c;
+45                        end
+46                      
+47                        always_ff @(posedge clk or negedge rst_n) begin
+48         1/1              if (!rst_n) begin
+49         1/1                acc_q <= '0;
+50         1/1                odd_q <= 1'b0;
+51         1/1              end else if (soft_rst || load) begin
+52         1/1                acc_q <= '0;
+53         1/1                odd_q <= 1'b0;
+54         1/1              end else if (beat_en) begin
+55         1/1                acc_q <= acc_d;
+56         1/1                odd_q <= odd_d;
+57                          end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : csum_unit
+
+               Total   Covered  Percent
+Conditions          3        3   100.00
+Logical             3        3   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       51
+ EXPRESSION (soft_rst || load)
+             ----1---    --2-
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : csum_unit
+                Total Covered Percent 
+Totals          14    11      78.57   
+Total Bits      224   213     95.09   
+Total Bits 0->1 112   107     95.54   
+Total Bits 1->0 112   106     94.64   
+
+                              
+Ports          8   6   75.00  
+Port Bits      114 111 97.37  
+Port Bits 0->1 57  56  98.25  
+Port Bits 1->0 57  55  96.49  
+
+                                
+Signals          6   5   83.33  
+Signal Bits      110 102 92.73  
+Signal Bits 0->1 55  51  92.73  
+Signal Bits 1->0 55  51  92.73  
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst_n           No     No          Yes         INPUT     
+soft_rst        Yes    Yes         Yes         INPUT     
+load            Yes    Yes         Yes         INPUT     
+beat_en         Yes    Yes         Yes         INPUT     
+beat_data[31:0] Yes    Yes         Yes         INPUT     
+beat_keep[0]    No     No          No          INPUT     
+beat_keep[3:1]  Yes    Yes         Yes         INPUT     
+csum[15:0]      Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+             Toggle Toggle 1->0 Toggle 0->1 
+acc_q[15:0]  Yes    Yes         Yes         
+acc_d[15:0]  Yes    Yes         Yes         
+odd_q        Yes    Yes         Yes         
+odd_d        Yes    Yes         Yes         
+sum_c[15:0]  Yes    Yes         Yes         
+sum_c[19:16] No     No          No          
+odd_c        Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : csum_unit
+         Line No. Total Covered Percent 
+Branches          4     4       100.00  
+IF       48       4     4       100.00  
+
+
+48             if (!rst_n) begin
+               -1-  
+49               acc_q <= '0;
+                 ==>
+50               odd_q <= 1'b0;
+51             end else if (soft_rst || load) begin
+                        -2-  
+52               acc_q <= '0;
+                 ==>
+53               odd_q <= 1'b0;
+54             end else if (beat_en) begin
+                        -3-  
+55               acc_q <= acc_d;
+                 ==>
+56               odd_q <= odd_d;
+57             end
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   -   Covered 
+0   0   1   Covered 
+0   0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_engine.u_csum
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.77 100.00 100.00  95.09 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.77 100.00 100.00  95.09 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+ 98.77 100.00 100.00  95.09 --     100.00 --     csum_unit 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 99.87 100.00 100.00  99.48 --     100.00 --     u_engine 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : axis_rx
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.37 --     100.00  98.73 --     --     --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/rtl/axis_rx.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
+ 99.37 --     100.00  98.73 --     --     --     tb_top.dut.u_axis_rx 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : axis_rx
+
+               Total   Covered  Percent
+Conditions          6        6   100.00
+Logical             6        6   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       24
+ EXPRESSION (rx_enable && ((!fifo_full)))
+             ----1----    -------2------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       25
+ EXPRESSION (s_axis_tvalid && s_axis_tready)
+             ------1------    ------2------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : axis_rx
+                Total Covered Percent 
+Totals          9     7       77.78   
+Total Bits      158   156     98.73   
+Total Bits 0->1 79    79      100.00  
+Total Bits 1->0 79    77      97.47   
+
+                              
+Ports          9   7   77.78  
+Port Bits      158 156 98.73  
+Port Bits 0->1 79  79  100.00 
+Port Bits 1->0 79  77  97.47  
+
+Port Details
+                    Toggle Toggle 1->0 Toggle 0->1 Direction 
+rx_enable           Yes    Yes         Yes         INPUT     
+s_axis_tvalid       Yes    Yes         Yes         INPUT     
+s_axis_tready       Yes    Yes         Yes         OUTPUT    
+s_axis_tdata[31:0]  Yes    Yes         Yes         INPUT     
+s_axis_tkeep[0]     No     No          Yes         INPUT     
+s_axis_tkeep[3:1]   Yes    Yes         Yes         INPUT     
+s_axis_tlast        Yes    Yes         Yes         INPUT     
+fifo_full           Yes    Yes         Yes         INPUT     
+fifo_wr_en          Yes    Yes         Yes         OUTPUT    
+fifo_wr_data[31:0]  Yes    Yes         Yes         OUTPUT    
+fifo_wr_data[32]    No     No          Yes         OUTPUT    
+fifo_wr_data[36:33] Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_axis_rx
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.37 --     100.00  98.73 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.37 --     100.00  98.73 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
+ 99.37 --     100.00  98.73 --     --     --     axis_rx 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 92.03 --     --      92.03 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : crc_engine
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.87 100.00 100.00  99.48 --     100.00 --     
+
+Source File(s) : 
+
+/home/synp11/crc_accel/rtl/crc_engine.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+ 99.87 100.00 100.00  99.48 --     100.00 --     tb_top.dut.u_engine 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : crc_engine
+
+             Line No.   Total   Covered  Percent
+TOTAL                       18       18   100.00
+ALWAYS             39        4        4   100.00
+ALWAYS             46        8        8   100.00
+ALWAYS             64        6        6   100.00
+
+38                        always_comb begin
+39         1/1              crc_d = crc_q;
+40         1/1              for (int i = 0; i < NB; i++) begin
+41         2/2                if (beat_keep[i]) crc_d = crc_byte_step(crc_d, beat_data[8*i +: 8], poly_a, cfg.refin);
+                        MISSING_ELSE
+42                          end
+43                        end
+44                      
+45                        always_ff @(posedge clk or negedge rst_n) begin
+46         2/2              if (!rst_n)          crc_q <= '0;
+47         2/2              else if (soft_rst)   crc_q <= '0;
+48         2/2              else if (load)       crc_q <= align_msb(cfg.init, cfg.crc_w);
+49         2/2              else if (beat_en)    crc_q <= crc_d;
+                        MISSING_ELSE
+50                        end
+51                      
+52                        csum_unit #(.DATA_W(DATA_W)) u_csum (
+53                          .clk       (clk),
+54                          .rst_n     (rst_n),
+55                          .soft_rst  (soft_rst),
+56                          .load      (load),
+57                          .beat_en   (beat_en),
+58                          .beat_data (beat_data),
+59                          .beat_keep (beat_keep),
+60                          .csum      (csum)
+61                        );
+62                      
+63                        always_ff @(posedge clk or negedge rst_n) begin
+64         2/2              if (!rst_n)        result <= '0;
+65         2/2              else if (soft_rst) result <= '0;
+66         2/2              else if (finalize) result <= algo ? {16'h0000, csum} : crc_finalize(crc_q, cfg);
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : crc_engine
+
+               Total   Covered  Percent
+Conditions          2        2   100.00
+Logical             2        2   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       66
+ EXPRESSION (algo ? ({16'b0, csum}) : crc_accel_pkg::crc_finalize(crc_q, cfg))
+             --1-
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : crc_engine
+                Total Covered Percent 
+Totals          20    18      90.00   
+Total Bits      574   571     99.48   
+Total Bits 0->1 287   286     99.65   
+Total Bits 1->0 287   285     99.30   
+
+                              
+Ports          16  14  87.50  
+Port Bits      350 347 99.14  
+Port Bits 0->1 175 174 99.43  
+Port Bits 1->0 175 173 98.86  
+
+                                
+Signals          4   4   100.00 
+Signal Bits      224 224 100.00 
+Signal Bits 0->1 112 112 100.00 
+Signal Bits 1->0 112 112 100.00 
+
+Port Details
+                 Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk              Yes    Yes         Yes         INPUT     
+rst_n            No     No          Yes         INPUT     
+soft_rst         Yes    Yes         Yes         INPUT     
+load             Yes    Yes         Yes         INPUT     
+beat_en          Yes    Yes         Yes         INPUT     
+beat_data[31:0]  Yes    Yes         Yes         INPUT     
+beat_keep[0]     No     No          No          INPUT     
+beat_keep[3:1]   Yes    Yes         Yes         INPUT     
+finalize         Yes    Yes         Yes         INPUT     
+algo             Yes    Yes         Yes         INPUT     
+cfg.xorout[31:0] Yes    Yes         Yes         INPUT     
+cfg.init[31:0]   Yes    Yes         Yes         INPUT     
+cfg.poly[31:0]   Yes    Yes         Yes         INPUT     
+cfg.refout       Yes    Yes         Yes         INPUT     
+cfg.refin        Yes    Yes         Yes         INPUT     
+cfg.crc_w[1:0]   Yes    Yes         Yes         INPUT     
+result[31:0]     Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+             Toggle Toggle 1->0 Toggle 0->1 
+crc_q[31:0]  Yes    Yes         Yes         
+crc_d[31:0]  Yes    Yes         Yes         
+poly_a[31:0] Yes    Yes         Yes         
+csum[15:0]   Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : crc_engine
+         Line No. Total Covered Percent 
+Branches          10    10      100.00  
+IF       46       5     5       100.00  
+IF       64       5     5       100.00  
+
+
+46             if (!rst_n)          crc_q <= '0;
+               -1-  
+               ==>
+47             else if (soft_rst)   crc_q <= '0;
+                    -2-  
+               ==>
+48             else if (load)       crc_q <= align_msb(cfg.init, cfg.crc_w);
+                    -3-  
+               ==>
+49             else if (beat_en)    crc_q <= crc_d;
+                    -4-  
+               ==>
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- -2- -3- -4- Status  
+1   -   -   -   Covered 
+0   1   -   -   Covered 
+0   0   1   -   Covered 
+0   0   0   1   Covered 
+0   0   0   0   Covered 
+
+
+64             if (!rst_n)        result <= '0;
+               -1-  
+               ==>
+65             else if (soft_rst) result <= '0;
+                    -2-  
+               ==>
+66             else if (finalize) result <= algo ? {16'h0000, csum} : crc_finalize(crc_q, cfg);
+                    -3-                          -4-  
+                                                 ==>  
+                                                 ==>  
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- -2- -3- -4- Status  
+1   -   -   -   Covered 
+0   1   -   -   Covered 
+0   0   1   1   Covered 
+0   0   1   0   Covered 
+0   0   0   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_engine
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.87 100.00 100.00  99.48 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.56 100.00 100.00  98.25 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 99.87 100.00 100.00  99.48 --     100.00 --     crc_engine 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 92.03 --     --      92.03 --     --     --     dut  
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 98.77 100.00 100.00  95.09 --     100.00 --     u_csum 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

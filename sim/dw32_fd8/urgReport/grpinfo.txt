@@ -1,0 +1,1220 @@
+Group : crc_uvm_pkg::crc_coverage::cg_reg
+
+===============================================================================
+Group : crc_uvm_pkg::crc_coverage::cg_reg
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/synp11/crc_accel/tb/uvm/crc_coverage.svh
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                 
+100.00 1      100    1        64           64            tb_top.me.obj.cg_reg 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   crc_uvm_pkg::crc_coverage::cg_reg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 18       0         18      100.00  
+Crosses   46       0         46      100.00  
+
+
+Variables for Group  crc_uvm_pkg::crc_coverage::cg_reg
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_addr  14       0         14      100.00  100  1      1        0                    
+cp_dir   2        0         2       100.00  100  1      1        0                    
+cp_err   2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  crc_uvm_pkg::crc_coverage::cg_reg
+
+
+CROSS      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_addr_dir 26       0         26      100.00  100  1      1        0                     
+x_addr_err 20       0         20      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_addr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 14       0         14      100.00  
+
+
+User Defined Bins for cp_addr
+
+
+Bins
+
+NAME        COUNT AT LEAST 
+misaligned  6     1        
+unmapped    6     1        
+ip_info     9     1        
+byte_count  1080  1        
+cycle_count 1077  1        
+status      44178 1        
+crc_result  1077  1        
+data_in     31396 1        
+pkt_len     585   1        
+xorout      582   1        
+init        582   1        
+poly        582   1        
+cfg         585   1        
+ctrl        1248  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_dir
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_dir
+
+
+Bins
+
+NAME COUNT AT LEAST 
+wr   36262 1        
+rd   46731 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_err
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_err
+
+
+Bins
+
+NAME COUNT AT LEAST 
+err  36    1        
+ok   82957 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_addr_dir
+
+
+Samples crossed: cp_addr cp_dir
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              26       0         26      100.00          
+Automatically Generated Cross Bins 26       0         26      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for x_addr_dir
+
+
+Bins
+
+cp_addr     cp_dir COUNT AT LEAST 
+unmapped    wr     3     1        
+unmapped    rd     3     1        
+ip_info     wr     3     1        
+ip_info     rd     6     1        
+byte_count  wr     3     1        
+byte_count  rd     1077  1        
+cycle_count wr     3     1        
+cycle_count rd     1074  1        
+status      wr     1077  1        
+status      rd     43101 1        
+crc_result  wr     3     1        
+crc_result  rd     1074  1        
+data_in     wr     31393 1        
+data_in     rd     3     1        
+pkt_len     wr     522   1        
+pkt_len     rd     63    1        
+xorout      wr     519   1        
+xorout      rd     63    1        
+init        wr     519   1        
+init        rd     63    1        
+poly        wr     519   1        
+poly        rd     63    1        
+cfg         wr     519   1        
+cfg         rd     66    1        
+ctrl        wr     1176  1        
+ctrl        rd     72    1        
+
+
+User Defined Cross Bins for x_addr_dir
+
+
+Excluded/Illegal bins
+
+NAME         COUNT STATUS   
+misaligned_x 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_addr_err
+
+
+Samples crossed: cp_addr cp_err
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              20       0         20      100.00          
+Automatically Generated Cross Bins 20       0         20      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for x_addr_err
+
+
+Bins
+
+cp_addr     cp_err COUNT AT LEAST 
+misaligned  err    6     1        
+unmapped    err    6     1        
+ip_info     ok     9     1        
+byte_count  ok     1080  1        
+cycle_count ok     1077  1        
+status      ok     44178 1        
+crc_result  ok     1077  1        
+data_in     err    9     1        
+data_in     ok     31387 1        
+pkt_len     err    3     1        
+pkt_len     ok     582   1        
+xorout      err    3     1        
+xorout      ok     579   1        
+init        err    3     1        
+init        ok     579   1        
+poly        err    3     1        
+poly        ok     579   1        
+cfg         err    3     1        
+cfg         ok     582   1        
+ctrl        ok     1248  1        
+
+
+User Defined Cross Bins for x_addr_err
+
+
+Excluded/Illegal bins
+
+NAME        COUNT STATUS   
+no_err      0     Excluded 
+bad_addr_ok 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : tb_top.me.obj.cg_reg
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                              
+100.00 100.00    1      100    1        1            64           64                    crc_uvm_pkg::crc_coverage::cg_reg 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   tb_top.me.obj.cg_reg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 18       0         18      100.00  
+Crosses   46       0         46      100.00  
+
+
+Variables for Group Instance  tb_top.me.obj.cg_reg
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_addr  14       0         14      100.00  100  1      1        0                    
+cp_dir   2        0         2       100.00  100  1      1        0                    
+cp_err   2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  tb_top.me.obj.cg_reg
+
+
+CROSS      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_addr_dir 26       0         26      100.00  100  1      1        0                     
+x_addr_err 20       0         20      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_addr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 14       0         14      100.00  
+
+
+User Defined Bins for cp_addr
+
+
+Bins
+
+NAME        COUNT AT LEAST 
+misaligned  6     1        
+unmapped    6     1        
+ip_info     9     1        
+byte_count  1080  1        
+cycle_count 1077  1        
+status      44178 1        
+crc_result  1077  1        
+data_in     31396 1        
+pkt_len     585   1        
+xorout      582   1        
+init        582   1        
+poly        582   1        
+cfg         585   1        
+ctrl        1248  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_dir
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_dir
+
+
+Bins
+
+NAME COUNT AT LEAST 
+wr   36262 1        
+rd   46731 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_err
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_err
+
+
+Bins
+
+NAME COUNT AT LEAST 
+err  36    1        
+ok   82957 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_addr_dir
+
+
+Samples crossed: cp_addr cp_dir
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              26       0         26      100.00          
+Automatically Generated Cross Bins 26       0         26      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for x_addr_dir
+
+
+Bins
+
+cp_addr     cp_dir COUNT AT LEAST 
+unmapped    wr     3     1        
+unmapped    rd     3     1        
+ip_info     wr     3     1        
+ip_info     rd     6     1        
+byte_count  wr     3     1        
+byte_count  rd     1077  1        
+cycle_count wr     3     1        
+cycle_count rd     1074  1        
+status      wr     1077  1        
+status      rd     43101 1        
+crc_result  wr     3     1        
+crc_result  rd     1074  1        
+data_in     wr     31393 1        
+data_in     rd     3     1        
+pkt_len     wr     522   1        
+pkt_len     rd     63    1        
+xorout      wr     519   1        
+xorout      rd     63    1        
+init        wr     519   1        
+init        rd     63    1        
+poly        wr     519   1        
+poly        rd     63    1        
+cfg         wr     519   1        
+cfg         rd     66    1        
+ctrl        wr     1176  1        
+ctrl        rd     72    1        
+
+
+User Defined Cross Bins for x_addr_dir
+
+
+Excluded/Illegal bins
+
+NAME         COUNT STATUS   
+misaligned_x 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_addr_err
+
+
+Samples crossed: cp_addr cp_err
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              20       0         20      100.00          
+Automatically Generated Cross Bins 20       0         20      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for x_addr_err
+
+
+Bins
+
+cp_addr     cp_err COUNT AT LEAST 
+misaligned  err    6     1        
+unmapped    err    6     1        
+ip_info     ok     9     1        
+byte_count  ok     1080  1        
+cycle_count ok     1077  1        
+status      ok     44178 1        
+crc_result  ok     1077  1        
+data_in     err    9     1        
+data_in     ok     31387 1        
+pkt_len     err    3     1        
+pkt_len     ok     582   1        
+xorout      err    3     1        
+xorout      ok     579   1        
+init        err    3     1        
+init        ok     579   1        
+poly        err    3     1        
+poly        ok     579   1        
+cfg         err    3     1        
+cfg         ok     582   1        
+ctrl        ok     1248  1        
+
+
+User Defined Cross Bins for x_addr_err
+
+
+Excluded/Illegal bins
+
+NAME        COUNT STATUS   
+no_err      0     Excluded 
+bad_addr_ok 0     Excluded 
+
+
+Group : crc_uvm_pkg::crc_coverage::cg_pkt
+
+===============================================================================
+Group : crc_uvm_pkg::crc_coverage::cg_pkt
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/synp11/crc_accel/tb/uvm/crc_coverage.svh
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                 
+100.00 1      100    1        64           64            tb_top.me.obj.cg_pkt 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   crc_uvm_pkg::crc_coverage::cg_pkt
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 35       0         35      100.00  
+Crosses   46       0         46      100.00  
+
+
+Variables for Group  crc_uvm_pkg::crc_coverage::cg_pkt
+
+
+VARIABLE         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_algo          2        0         2       100.00  100  1      1        0                    
+cp_preset        6        0         6       100.00  100  1      1        0                    
+cp_w_custom      4        0         4       100.00  100  1      1        0                    
+cp_refin_custom  2        0         2       100.00  100  1      1        2                    
+cp_refout_custom 2        0         2       100.00  100  1      1        2                    
+cp_src           2        0         2       100.00  100  1      1        0                    
+cp_len           9        0         9       100.00  100  1      1        0                    
+cp_tail          4        0         4       100.00  100  1      1        0                    
+cp_b2b           2        0         2       100.00  100  1      1        0                    
+cp_full          2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  crc_uvm_pkg::crc_coverage::cg_pkt
+
+
+CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_custom_cfg 16       0         16      100.00  100  1      1        0                     
+x_src_len    18       0         18      100.00  100  1      1        0                     
+x_src_tail   8        0         8       100.00  100  1      1        0                     
+x_algo_src   4        0         4       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_algo
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_algo
+
+
+Bins
+
+NAME COUNT AT LEAST 
+csum 293   1        
+crc  775   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_preset
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 6        0         6       100.00  
+
+
+User Defined Bins for cp_preset
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+crc32c       107   1        
+crc32        119   1        
+crc16_modbus 46    1        
+crc16_ccitt  77    1        
+crc8         57    1        
+custom       369   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_w_custom
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_w_custom
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+w32_rsv 75    1        
+w32     102   1        
+w16     99    1        
+w8      93    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_refin_custom
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_refin_custom
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 184   1        
+auto[1] 185   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_refout_custom
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_refout_custom
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 186   1        
+auto[1] 183   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_src
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_src
+
+
+Bins
+
+NAME COUNT AT LEAST 
+axis 615   1        
+apb  453   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_len
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 9        0         9       100.00  
+
+
+User Defined Bins for cp_len
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+b1501_2048 72    1        
+b1500      12    1        
+b513_1499  180   1        
+b512       7     1        
+b65_511    416   1        
+b64        11    1        
+b8_63      294   1        
+below_nb   64    1        
+one        9     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_tail
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_tail
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+tail_0 258   1        
+tail_1 324   1        
+tail_2 235   1        
+tail_3 251   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_b2b
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_b2b
+
+
+Bins
+
+NAME COUNT AT LEAST 
+yes  8     1        
+no   607   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_full
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_full
+
+
+Bins
+
+NAME COUNT AT LEAST 
+yes  68    1        
+no   547   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_custom_cfg
+
+
+Samples crossed: cp_w_custom cp_refin_custom cp_refout_custom
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 16       0         16      100.00          
+
+
+Automatically Generated Cross Bins for x_custom_cfg
+
+
+Bins
+
+cp_w_custom cp_refin_custom cp_refout_custom COUNT AT LEAST 
+w32_rsv     auto[0]         auto[0]          17    1        
+w32_rsv     auto[0]         auto[1]          18    1        
+w32_rsv     auto[1]         auto[0]          22    1        
+w32_rsv     auto[1]         auto[1]          18    1        
+w32         auto[0]         auto[0]          22    1        
+w32         auto[0]         auto[1]          27    1        
+w32         auto[1]         auto[0]          24    1        
+w32         auto[1]         auto[1]          29    1        
+w16         auto[0]         auto[0]          28    1        
+w16         auto[0]         auto[1]          27    1        
+w16         auto[1]         auto[0]          25    1        
+w16         auto[1]         auto[1]          19    1        
+w8          auto[0]         auto[0]          24    1        
+w8          auto[0]         auto[1]          21    1        
+w8          auto[1]         auto[0]          24    1        
+w8          auto[1]         auto[1]          24    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_src_len
+
+
+Samples crossed: cp_src cp_len
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 18       0         18      100.00          
+
+
+Automatically Generated Cross Bins for x_src_len
+
+
+Bins
+
+cp_src cp_len     COUNT AT LEAST 
+axis   b1501_2048 62    1        
+axis   b1500      6     1        
+axis   b513_1499  114   1        
+axis   b512       3     1        
+axis   b65_511    218   1        
+axis   b64        4     1        
+axis   b8_63      158   1        
+axis   below_nb   44    1        
+axis   one        6     1        
+apb    b1501_2048 10    1        
+apb    b1500      6     1        
+apb    b513_1499  66    1        
+apb    b512       4     1        
+apb    b65_511    198   1        
+apb    b64        7     1        
+apb    b8_63      136   1        
+apb    below_nb   20    1        
+apb    one        3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_src_tail
+
+
+Samples crossed: cp_src cp_tail
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              8        0         8       100.00          
+Automatically Generated Cross Bins 8        0         8       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for x_src_tail
+
+
+Bins
+
+cp_src cp_tail COUNT AT LEAST 
+axis   tail_0  145   1        
+axis   tail_1  196   1        
+axis   tail_2  125   1        
+axis   tail_3  149   1        
+apb    tail_0  113   1        
+apb    tail_1  128   1        
+apb    tail_2  110   1        
+apb    tail_3  102   1        
+
+
+User Defined Cross Bins for x_src_tail
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+apb_big  0     Excluded 
+axis_big 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_algo_src
+
+
+Samples crossed: cp_algo cp_src
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for x_algo_src
+
+
+Bins
+
+cp_algo cp_src COUNT AT LEAST 
+csum    axis   155   1        
+csum    apb    138   1        
+crc     axis   460   1        
+crc     apb    315   1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : tb_top.me.obj.cg_pkt
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                              
+100.00 100.00    1      100    1        1            64           64                    crc_uvm_pkg::crc_coverage::cg_pkt 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   tb_top.me.obj.cg_pkt
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 35       0         35      100.00  
+Crosses   46       0         46      100.00  
+
+
+Variables for Group Instance  tb_top.me.obj.cg_pkt
+
+
+VARIABLE         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_algo          2        0         2       100.00  100  1      1        0                    
+cp_preset        6        0         6       100.00  100  1      1        0                    
+cp_w_custom      4        0         4       100.00  100  1      1        0                    
+cp_refin_custom  2        0         2       100.00  100  1      1        2                    
+cp_refout_custom 2        0         2       100.00  100  1      1        2                    
+cp_src           2        0         2       100.00  100  1      1        0                    
+cp_len           9        0         9       100.00  100  1      1        0                    
+cp_tail          4        0         4       100.00  100  1      1        0                    
+cp_b2b           2        0         2       100.00  100  1      1        0                    
+cp_full          2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  tb_top.me.obj.cg_pkt
+
+
+CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_custom_cfg 16       0         16      100.00  100  1      1        0                     
+x_src_len    18       0         18      100.00  100  1      1        0                     
+x_src_tail   8        0         8       100.00  100  1      1        0                     
+x_algo_src   4        0         4       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_algo
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_algo
+
+
+Bins
+
+NAME COUNT AT LEAST 
+csum 293   1        
+crc  775   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_preset
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 6        0         6       100.00  
+
+
+User Defined Bins for cp_preset
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+crc32c       107   1        
+crc32        119   1        
+crc16_modbus 46    1        
+crc16_ccitt  77    1        
+crc8         57    1        
+custom       369   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_w_custom
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_w_custom
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+w32_rsv 75    1        
+w32     102   1        
+w16     99    1        
+w8      93    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_refin_custom
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_refin_custom
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 184   1        
+auto[1] 185   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_refout_custom
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_refout_custom
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 186   1        
+auto[1] 183   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_src
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_src
+
+
+Bins
+
+NAME COUNT AT LEAST 
+axis 615   1        
+apb  453   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_len
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 9        0         9       100.00  
+
+
+User Defined Bins for cp_len
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+b1501_2048 72    1        
+b1500      12    1        
+b513_1499  180   1        
+b512       7     1        
+b65_511    416   1        
+b64        11    1        
+b8_63      294   1        
+below_nb   64    1        
+one        9     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_tail
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_tail
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+tail_0 258   1        
+tail_1 324   1        
+tail_2 235   1        
+tail_3 251   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_b2b
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_b2b
+
+
+Bins
+
+NAME COUNT AT LEAST 
+yes  8     1        
+no   607   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_full
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_full
+
+
+Bins
+
+NAME COUNT AT LEAST 
+yes  68    1        
+no   547   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_custom_cfg
+
+
+Samples crossed: cp_w_custom cp_refin_custom cp_refout_custom
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 16       0         16      100.00          
+
+
+Automatically Generated Cross Bins for x_custom_cfg
+
+
+Bins
+
+cp_w_custom cp_refin_custom cp_refout_custom COUNT AT LEAST 
+w32_rsv     auto[0]         auto[0]          17    1        
+w32_rsv     auto[0]         auto[1]          18    1        
+w32_rsv     auto[1]         auto[0]          22    1        
+w32_rsv     auto[1]         auto[1]          18    1        
+w32         auto[0]         auto[0]          22    1        
+w32         auto[0]         auto[1]          27    1        
+w32         auto[1]         auto[0]          24    1        
+w32         auto[1]         auto[1]          29    1        
+w16         auto[0]         auto[0]          28    1        
+w16         auto[0]         auto[1]          27    1        
+w16         auto[1]         auto[0]          25    1        
+w16         auto[1]         auto[1]          19    1        
+w8          auto[0]         auto[0]          24    1        
+w8          auto[0]         auto[1]          21    1        
+w8          auto[1]         auto[0]          24    1        
+w8          auto[1]         auto[1]          24    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_src_len
+
+
+Samples crossed: cp_src cp_len
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 18       0         18      100.00          
+
+
+Automatically Generated Cross Bins for x_src_len
+
+
+Bins
+
+cp_src cp_len     COUNT AT LEAST 
+axis   b1501_2048 62    1        
+axis   b1500      6     1        
+axis   b513_1499  114   1        
+axis   b512       3     1        
+axis   b65_511    218   1        
+axis   b64        4     1        
+axis   b8_63      158   1        
+axis   below_nb   44    1        
+axis   one        6     1        
+apb    b1501_2048 10    1        
+apb    b1500      6     1        
+apb    b513_1499  66    1        
+apb    b512       4     1        
+apb    b65_511    198   1        
+apb    b64        7     1        
+apb    b8_63      136   1        
+apb    below_nb   20    1        
+apb    one        3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_src_tail
+
+
+Samples crossed: cp_src cp_tail
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              8        0         8       100.00          
+Automatically Generated Cross Bins 8        0         8       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for x_src_tail
+
+
+Bins
+
+cp_src cp_tail COUNT AT LEAST 
+axis   tail_0  145   1        
+axis   tail_1  196   1        
+axis   tail_2  125   1        
+axis   tail_3  149   1        
+apb    tail_0  113   1        
+apb    tail_1  128   1        
+apb    tail_2  110   1        
+apb    tail_3  102   1        
+
+
+User Defined Cross Bins for x_src_tail
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+apb_big  0     Excluded 
+axis_big 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_algo_src
+
+
+Samples crossed: cp_algo cp_src
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for x_algo_src
+
+
+Bins
+
+cp_algo cp_src COUNT AT LEAST 
+csum    axis   155   1        
+csum    apb    138   1        
+crc     axis   460   1        
+crc     apb    315   1        
+
+

@@ -1,0 +1,50 @@
+Tests
+
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
+ 93.41  98.57  90.76  92.19  85.71  97.78  88.89 100.00 
+
+
+Total tests in report: 39
+-------------------------------------------------------------------------------
+Data from the following tests was used to generate this report
+sim/dw32_fd8/cov/reg_reset_test_s1        
+sim/dw32_fd8/cov/reg_reset_test_s2        
+sim/dw32_fd8/cov/reg_reset_test_s3        
+sim/dw32_fd8/cov/reg_rw_test_s1           
+sim/dw32_fd8/cov/reg_rw_test_s2           
+sim/dw32_fd8/cov/reg_rw_test_s3           
+sim/dw32_fd8/cov/known_vector_test_s1     
+sim/dw32_fd8/cov/known_vector_test_s2     
+sim/dw32_fd8/cov/known_vector_test_s3     
+sim/dw32_fd8/cov/preset_sweep_test_s1     
+sim/dw32_fd8/cov/preset_sweep_test_s2     
+sim/dw32_fd8/cov/preset_sweep_test_s3     
+sim/dw32_fd8/cov/checksum_test_s1         
+sim/dw32_fd8/cov/checksum_test_s2         
+sim/dw32_fd8/cov/checksum_test_s3         
+sim/dw32_fd8/cov/apb_mode_random_test_s1  
+sim/dw32_fd8/cov/apb_mode_random_test_s2  
+sim/dw32_fd8/cov/apb_mode_random_test_s3  
+sim/dw32_fd8/cov/axis_mode_random_test_s1 
+sim/dw32_fd8/cov/axis_mode_random_test_s2 
+sim/dw32_fd8/cov/axis_mode_random_test_s3 
+sim/dw32_fd8/cov/backpressure_test_s1     
+sim/dw32_fd8/cov/backpressure_test_s2     
+sim/dw32_fd8/cov/backpressure_test_s3     
+sim/dw32_fd8/cov/back_to_back_test_s1     
+sim/dw32_fd8/cov/back_to_back_test_s2     
+sim/dw32_fd8/cov/back_to_back_test_s3     
+sim/dw32_fd8/cov/error_test_s1            
+sim/dw32_fd8/cov/error_test_s2            
+sim/dw32_fd8/cov/error_test_s3            
+sim/dw32_fd8/cov/soft_reset_test_s1       
+sim/dw32_fd8/cov/soft_reset_test_s2       
+sim/dw32_fd8/cov/soft_reset_test_s3       
+sim/dw32_fd8/cov/perf_test_s1             
+sim/dw32_fd8/cov/perf_test_s2             
+sim/dw32_fd8/cov/perf_test_s3             
+sim/dw32_fd8/cov/corner_case_test_s1      
+sim/dw32_fd8/cov/corner_case_test_s2      
+sim/dw32_fd8/cov/corner_case_test_s3      
+

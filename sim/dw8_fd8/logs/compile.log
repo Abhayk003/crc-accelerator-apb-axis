@@ -1,0 +1,394 @@
+Command: vcs -full64 -sverilog -timescale=1ns/1ps -debug_access+all +lint=TFIPC-L \
+-assert svaext +define+CRC_DATA_W=8 +define+CRC_FIFO_DEPTH=8 -ntb_opts uvm-1.2 -cm \
+line+cond+fsm+tgl+branch+assert -cm_dir sim/dw8_fd8/cov.vdb -f rtl/rtl.f -f tb/uvm/uvm.f \
+-top tb_top -Mdir=sim/dw8_fd8/csrc_uvm -o sim/dw8_fd8/simv -l sim/dw8_fd8/logs/compile.log \
+
+                         Chronologic VCS (TM)
+      Version R-2020.12-SP2-1_Full64 -- Sat Dec 19 05:55:53 2026
+
+                    Copyright (c) 1991 - 2021 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+Parsing design file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_version_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_global_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/snps_macros.svp'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_message_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_phase_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_object_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_printer_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_tlm_defines.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm_imps.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_tlm_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_sequence_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_callback_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_reg_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_deprecated_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dpi/uvm_dpi.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dpi/uvm_hdl.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dpi/uvm_dpi.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dpi/uvm_svcmd_dpi.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dpi/uvm_dpi.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dpi/uvm_regex.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dpi/uvm_dpi.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_coreservice.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_version.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_object_globals.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_misc.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_object.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_pool.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_queue.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_factory.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_registry.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_spell_chkr.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_resource.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_resource_specializations.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_resource_db.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_config_db.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_printer.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_comparer.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_packer.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_links.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_tr_database.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_tr_stream.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_recorder.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_event_callback.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_event.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_barrier.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_callback.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_callback.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_report_message.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_report_catcher.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_report_server.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_report_handler.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_report_object.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_transaction.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_phase.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_domain.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_bottomup_phase.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_topdown_phase.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_task_phase.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_common_phases.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_runtime_phases.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_component.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_root.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_component.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_objection.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_heartbeat.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_globals.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_cmdline_processor.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_traversal.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_base.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dap/uvm_dap.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dap/uvm_set_get_dap_base.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dap/uvm_dap.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dap/uvm_simple_lock_dap.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dap/uvm_dap.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dap/uvm_get_to_lock_dap.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dap/uvm_dap.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dap/uvm_set_before_get_dap.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/dap/uvm_dap.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm_ifs.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_sqr_ifs.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/base/uvm_port_base.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm_imps.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_imps.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_ports.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_exports.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_analysis_port.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm_fifo_base.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm_fifos.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm_req_rsp.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_sqr_connections.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm1/uvm_tlm.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_pair.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_policies.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_in_order_comparator.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_algorithmic_comparator.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_random_stimulus.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_subscriber.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_monitor.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_driver.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_push_driver.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_scoreboard.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_agent.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_env.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_test.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/comps/uvm_comps.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_sequence_item.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_sequencer_base.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_sequencer_analysis_fifo.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_sequencer_param_base.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_sequencer.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_push_sequencer.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_sequence_base.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_sequence.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_sequence_library.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_sequence_builtin.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/seq/uvm_seq.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2_time.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2_generic_payload.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2_ifs.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2_imps.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2_ports.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2_exports.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2_sockets_base.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2_sockets.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/tlm2/uvm_tlm2.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_item.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_adapter.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_predictor.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_sequence.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_cbs.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_backdoor.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_field.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_vreg_field.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_indirect.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_fifo.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_file.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_mem_mam.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_vreg.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_mem.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_map.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_block.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/sequences/uvm_reg_hw_reset_seq.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/sequences/uvm_reg_bit_bash_seq.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/sequences/uvm_mem_walk_seq.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/sequences/uvm_mem_access_seq.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/sequences/uvm_reg_access_seq.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/sequences/uvm_reg_mem_shared_access_seq.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/sequences/uvm_reg_mem_built_in_seq.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/sequences/uvm_reg_mem_hdl_paths_seq.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/snps_uvm_reg_bank.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/reg/uvm_reg_model.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/vcs_uvm_alt.sv'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_pkg.sv'.
+Parsing design file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv'
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/msglog.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_msglog_report_server.sv'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_vcs_recorder.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_vcs_tr_database.svh'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_vcs_tr_stream.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_vcs_tr_database.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_vcs_recorder.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_vcs_record_interface.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/macros/uvm_global_defines.svh'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_vcs_record_interface.sv'.
+Back to file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv'.
+Parsing design file 'rtl/crc_accel_pkg.sv'
+Parsing design file 'rtl/csum_unit.sv'
+Parsing design file 'rtl/crc_engine.sv'
+Parsing design file 'rtl/sync_fifo.sv'
+Parsing design file 'rtl/axis_rx.sv'
+Parsing design file 'rtl/input_mux.sv'
+Parsing design file 'rtl/ctrl_fsm.sv'
+Parsing design file 'rtl/apb_regs.sv'
+Parsing design file 'rtl/crc_accelerator_top.sv'
+Parsing design file 'tb/sva/crc_sva.sv'
+Parsing design file 'tb/uvm/apb_if.sv'
+Parsing design file 'tb/uvm/axis_if.sv'
+Parsing design file 'tb/uvm/crc_uvm_pkg.sv'
+Parsing included file 'tb/uvm/crc_tb_defines.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file 'tb/uvm/apb_agent.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file 'tb/uvm/axis_agent.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file 'tb/uvm/crc_reg_model.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file 'tb/uvm/crc_scoreboard.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file 'tb/uvm/crc_coverage.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file 'tb/uvm/crc_env.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file 'tb/uvm/crc_vseqs.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file 'tb/uvm/crc_corner_vseq.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing included file 'tb/uvm/crc_tests.svh'.
+Back to file 'tb/uvm/crc_uvm_pkg.sv'.
+Parsing design file 'tb/uvm/tb_top.sv'
+Parsing included file 'tb/uvm/crc_tb_defines.svh'.
+Back to file 'tb/uvm/tb_top.sv'.
+Parsing included file '/home/install/synopsys/vcs/R-2020.12-SP2-1/etc/uvm-1.2/uvm_macros.svh'.
+Back to file 'tb/uvm/tb_top.sv'.
+Top Level Modules:
+       tb_top
+TimeScale is 1 ns / 1 ps
+VCS Coverage Metrics Release R-2020.12-SP2-1_Full64 Copyright (c) 1991-2020 by Synopsys Inc.
+Starting vcs inline pass...
+15 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
+recompiling package _vcs_DPI_package
+recompiling package uvm_pkg
+recompiling package crc_uvm_pkg
+recompiling module tb_top
+5 of 15 modules done
+	However, due to incremental compilation, only 5 modules need to be compiled. 
+make[1]: Entering directory '/home/synp11/crc_accel/sim/dw8_fd8/csrc_uvm'
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+ld -shared  -Bsymbolic --no-relax  -o .//../simv.daidir//_cuarc0.so objs/amcQw_d.o \
+
+rm -f _cuarc0.so
+if [ -x /home/synp11/crc_accel/sim/dw8_fd8/simv ]; then chmod a-x /home/synp11/crc_accel/sim/dw8_fd8/simv; \
+fi
+g++  -o /home/synp11/crc_accel/sim/dw8_fd8/simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir \
+-Wl,-rpath=./simv.daidir -Wl,-rpath=/home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib \
+-L/home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 \
+uvm_dpi.o crc_ref.o     _183282_archive_1.so _prev_archive_1.so _cuarc0.so  SIM_l.o \
+rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o        \
+-lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lreader_common /home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib/libBA.a \
+-luclinative /home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
+-lvcsucli    -Wl,-no-whole-archive       ./../simv.daidir/vc_hdrs.o    /home/install/synopsys/vcs/R-2020.12-SP2-1/linux64/lib/vcs_save_restore_new.o \
+-ldl  -lc -lm -lpthread -ldl 
+/home/synp11/crc_accel/sim/dw8_fd8/simv up to date
+make[1]: Leaving directory '/home/synp11/crc_accel/sim/dw8_fd8/csrc_uvm'
+CPU time: 8.055 seconds to compile + .204 seconds to elab + .307 seconds to link

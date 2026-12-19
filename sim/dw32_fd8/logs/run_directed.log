@@ -1,0 +1,35 @@
+Command: /home/synp11/crc_accel/sim/dw32_fd8/simv_directed -l sim/dw32_fd8/logs/run_directed.log
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2-1_Full64; Runtime version R-2020.12-SP2-1_Full64;  Dec 19 04:11 2026
+==== tb_crc_directed  DATA_W=32  FIFO_DEPTH=8 ====
+--- reset values
+--- known vectors ("123456789")
+--- checksum (RFC 1071)
+--- every TKEEP tail / APB word tail
+--- random packets (30 per mode)
+--- backpressure (FIFO fills before START)
+--- back-to-back stream packets (12)
+--- error responses
+--- soft reset
+--- performance (CRC-32, no idle cycles, assumed 100 MHz)
+    mode  DATA_W  bytes  cycles  bits/cycle  Gbps@100MHz
+    APB       32     64      32       16.00         1.60
+    APB       32    512     256       16.00         1.60
+    APB       32   1500     750       16.00         1.60
+    AXIS      32     64      17       30.12         3.01
+    AXIS      32    512     129       31.75         3.18
+    AXIS      32   1500     376       31.91         3.19
+==== 405 checks, 0 errors ====
+**** TEST PASSED ****
+$finish called from file "tb/directed/tb_crc_directed.sv", line 486.
+$finish at simulation time            104825000
+"tb/sva/crc_sva.sv", 97: tb_crc_directed.dut.u_crc_sva.c_fifo_full, 10482 attempts, 250 match
+"tb/sva/crc_sva.sv", 98: tb_crc_directed.dut.u_crc_sva.c_axis_stall, 10482 attempts, 250 match
+"tb/sva/crc_sva.sv", 99: tb_crc_directed.dut.u_crc_sva.c_apb_wait_state, 10482 attempts, 0 match
+"tb/sva/crc_sva.sv", 100: tb_crc_directed.dut.u_crc_sva.c_pslverr, 10482 attempts, 7 match
+"tb/sva/crc_sva.sv", 101: tb_crc_directed.dut.u_crc_sva.c_partial_last, 10482 attempts, 68 match
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 104825000 ps
+CPU Time:      0.220 seconds;       Data structure size:   0.1Mb
+Sat Dec 19 04:11:40 2026

@@ -1,0 +1,30 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+ 92.32  98.57  90.76  92.19  85.71  97.78  88.89 tb_top 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT          
+   98.05 --     --      98.05 --     --     --     apb_vif  
+   97.56 --     --      97.56 --     --     --     axis_vif 
+   92.26  98.50  90.76  91.90  85.71  97.78  88.89 dut      
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT           
+     99.37 --     100.00  98.73 --     --     --     u_axis_rx 
+     91.24  85.71 --      99.12 --     --      88.89 u_crc_sva 
+     99.56 100.00 100.00  98.25 --     100.00 --     u_engine  
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+       98.77 100.00 100.00  95.09 --     100.00 --     u_csum 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+     93.92 100.00  77.78  97.89 --     100.00 --     u_fifo 
+     85.38  97.30 100.00  49.44  85.71  94.44 --     u_fsm  
+     91.10  97.50  84.21  88.95 --      93.75 --     u_mux  
+     95.16 100.00  90.48  90.17 --     100.00 --     u_regs 
+
