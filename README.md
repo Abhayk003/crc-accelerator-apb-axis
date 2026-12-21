@@ -229,3 +229,32 @@ Merged coverage (URG):
 Each remaining code-coverage gap is unreachable (for example the FSM LOAD->IDLE transition and the case `default` arm), occurs only at DATA_W = 8, or is a redundant FIFO guard. None is a missing test.
 
 Logs: `sim/dw<W>_fd8/logs/`. Coverage reports: `sim/dw<W>_fd8/urgReport/dashboard.html`.
+
+## 6. Physical design (sky130, LibreLane)
+
+The DATA_W = 32 configuration was implemented to GDS with the open-source LibreLane 3.0.19 flow (Yosys + slang, OpenROAD, Magic, KLayout, Netgen) on the sky130A PDK (sky130_fd_sc_hd cells), run locally under WSL2.
+
+| Metric | Value |
+|---|---|
+| Sign-off clock | 45 ns (22.2 MHz), met at all 9 corners |
+| Worst setup slack | +5.60 ns at max_ss (slow-corner path 39.4 ns) |
+| Typical-corner reg-to-reg path | 20.9 ns (about 48 MHz) |
+| Worst hold slack | +0.107 ns, 0 violations |
+| DRC / LVS / antenna | Passed / Passed / Passed |
+| Die area, utilization | 172,055 um^2, 52.6 % |
+| Cells, wire length | 31,517, 260,791 um |
+
+**Closure method.** Placement, routing and timing repair run against a 25 ns clock (`CLOCK_PERIOD` 25, post-global-routing repair enabled). Only the final sign-off timing check uses `impl/signoff_45ns.sdc`, which is LibreLane's default SDC with a 45 ns period. Relaxing the implementation clock instead produced slower layouts.
+
+**Iteration 2** (registered configuration and aligned polynomial, branch `iteration2-registered-cfg`) was about 30 % faster before layout, but 11-14 % slower and 12 % larger after routing, so the final layout uses the original RTL. The timing of all nine runs is in `impl/results/all_runs_timing.txt`.
+
+**Known limitations.** 1,973 max-slew warnings at the slow corner against LibreLane's 0.75 ns rule (worst 1.67 ns, on one net), 4 max-capacitance warnings (at most 12 % over) and 18 fanout warnings. Power is not reported, because the vectorless estimate is unreliable for this design.
+
+**Reproduce** (inside the LibreLane nix-shell):
+
+```bash
+cd impl
+librelane --run-tag final config_final.json
+```
+
+Outputs are in `impl/results/final/`: GDS, gate-level netlist, metrics, 9-corner STA summary, slow-corner checks and the DRC/LVS/antenna report.

@@ -15,6 +15,9 @@
   "USE_SLANG": true,
   "SYNTH_STRATEGY": "AREA 0",
   "CLOCK_PORT": "clk",
-  "CLOCK_PERIOD": 32,
+  "CLOCK_PERIOD": 25,
+  "SIGNOFF_SDC_FILE": "dir::signoff_45ns.sdc",
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
   "FP_CORE_UTIL": 40
 }

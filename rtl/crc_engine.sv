@@ -29,23 +29,17 @@ module crc_engine
   localparam int NB = DATA_W / 8;
 
   logic [31:0] crc_q, crc_d;
-  logic [31:0] poly_a_q;     // aligned polynomial, registered in LOAD
+  logic [31:0] poly_a;
   logic [15:0] csum;
 
+  assign poly_a = align_msb(cfg.poly, cfg.crc_w);
 
   // Unrolled parallel update: byte 0 (beat_data[7:0]) is first in the stream
   always_comb begin
     crc_d = crc_q;
     for (int i = 0; i < NB; i++) begin
-      if (beat_keep[i]) crc_d = crc_byte_step(crc_d, beat_data[8*i +: 8], poly_a_q, cfg.refin);
+      if (beat_keep[i]) crc_d = crc_byte_step(crc_d, beat_data[8*i +: 8], poly_a, cfg.refin);
     end
-  end
-
-  // The polynomial alignment mux is evaluated once per packet (LOAD) instead
-  // of on every beat (timing optimization, iteration 2).
-  always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n)        poly_a_q <= '0;
-    else if (load)     poly_a_q <= align_msb(cfg.poly, cfg.crc_w);
   end
 
   always_ff @(posedge clk or negedge rst_n) begin
