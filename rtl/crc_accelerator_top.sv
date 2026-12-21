@@ -54,7 +54,8 @@ module crc_accelerator_top
   logic           start_pulse, soft_rst_pulse;
   logic           cfg_algo;
   logic [3:0]     cfg_preset;
-  crc_cfg_t       cfg_custom, cfg_eff;
+  crc_cfg_t       cfg_custom, cfg_q;
+  logic           algo_q;
   logic [31:0]    pkt_len;
   logic           pkt_len_zero;
   logic           dat_wr;
@@ -74,7 +75,19 @@ module crc_accelerator_top
 
   logic           eng_ready, eng_load, eng_beat_en, eng_finalize;
 
-  assign cfg_eff      = resolve_cfg(cfg_preset, cfg_custom);
+  // Resolved configuration, captured once per packet on START. The config
+  // registers are locked while busy, so this is functionally identical to
+  // resolving it combinationally, but it takes the preset-select logic off
+  // the CRC engine's critical path (timing optimization, iteration 2).
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      cfg_q  <= '0;
+      algo_q <= 1'b0;
+    end else if (start_pulse) begin
+      cfg_q  <= resolve_cfg(cfg_preset, cfg_custom);
+      algo_q <= cfg_algo;
+    end
+  end
   assign pkt_len_zero = (pkt_len == 32'd0);
 
   // ---------------- APB slave + register file ----------------
@@ -193,8 +206,8 @@ module crc_accelerator_top
     .beat_data (beat_data),
     .beat_keep (beat_keep),
     .finalize  (eng_finalize),
-    .algo      (cfg_algo),
-    .cfg       (cfg_eff),
+    .algo      (algo_q),
+    .cfg       (cfg_q),
     .result    (crc_result)
   );
 

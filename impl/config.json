@@ -1,0 +1,20 @@
+{
+  "meta": { "version": 2, "flow": "Classic" },
+  "DESIGN_NAME": "crc_accelerator_top",
+  "VERILOG_FILES": [
+    "dir::../rtl/crc_accel_pkg.sv",
+    "dir::../rtl/csum_unit.sv",
+    "dir::../rtl/crc_engine.sv",
+    "dir::../rtl/sync_fifo.sv",
+    "dir::../rtl/axis_rx.sv",
+    "dir::../rtl/input_mux.sv",
+    "dir::../rtl/ctrl_fsm.sv",
+    "dir::../rtl/apb_regs.sv",
+    "dir::../rtl/crc_accelerator_top.sv"
+  ],
+  "USE_SLANG": true,
+  "SYNTH_STRATEGY": "AREA 0",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 32,
+  "FP_CORE_UTIL": 40
+}
