@@ -186,7 +186,7 @@ Presets: 1 CRC-8/SMBUS, 2 CRC-16/CCITT-FALSE, 3 CRC-16/MODBUS, 4 CRC-32, 5 CRC-3
 3. **Byte order.** Little-endian: byte 0 is DATA_IN[7:0] or TDATA[7:0], and it is processed first.
 4. **Errors (PSLVERR):** unmapped or misaligned address, a config write while busy, or DATA_IN when no APB packet expects data. An erroring transfer has no effect and sets STATUS.ERR.
 5. **DONE** is cleared by W1C, by START, or by SOFT_RST. `irq = IRQ_EN & DONE`.
-6. **Run without synthesis.** Throughput is reported in bits/cycle; Gbps figures assume 100 MHz.
+6. **Clock frequency.** Throughput is reported in bits/cycle; Gbps figures assume 100 MHz. The sky130 layout signs off at 22.2 MHz at the slow corner, about 48 MHz typical (see section 6).
 
 ## 4. Verification status of this delivery
 - C reference model: matches zlib, binascii and the CRC catalogue check values.
