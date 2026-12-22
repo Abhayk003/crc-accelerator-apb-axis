@@ -251,7 +251,7 @@ The DATA_W = 32 configuration was implemented to GDS with the open-source LibreL
 
 **Iteration 2** (registered configuration and aligned polynomial, branch `iteration2-registered-cfg`) was about 30 % faster before layout, but 11-14 % slower and 12 % larger after routing, so the final layout uses the original RTL. The timing of all twelve runs is in `impl/results/all_runs_timing.txt`.
 
-**Known limitations.** 11 max-slew warnings at the slow corner on two nets (worst 1.01 ns against LibreLane's 0.75 ns rule, inside the cells' characterized range) and 23 soft fanout warnings. Power is not reported, because the vectorless estimate is unreliable for this design.
+**Known limitations.** 11 max-slew warnings at the slow corner on two nets (worst 1.01 ns against LibreLane's 0.75 ns rule, inside the cells' characterized range) and 23 soft fanout warnings. Power is measured from gate-level simulation activity (section 7).
 
 **Reproduce** (inside the LibreLane nix-shell):
 
@@ -261,3 +261,31 @@ librelane --run-tag final config_final.json
 ```
 
 Outputs are in `impl/results/final/`: GDS, gate-level netlist, metrics, 9-corner STA summary, slow-corner checks and the DRC/LVS/antenna report.
+
+## 7. Gate-level simulation and power
+
+The post-route netlist (`impl/results/final/crc_accelerator_top.nl.v`) passes the full directed testbench in VCS at the 36 ns sign-off clock: **405 checks, 0 errors**, with the same cycle counts as the RTL (750 cycles APB, 376 cycles stream for 1,500 bytes).
+
+Power is computed by OpenSTA on the final layout at the typical corner (25 C, 1.80 V, nominal SPEF, 27.8 MHz), using switching activity recorded in that gate-level simulation (SAIF). Measured activity covers 7,610 of 7,627 nets.
+
+| Workload (10 x 1,500-byte CRC-32 packets) | Power | Throughput | Energy |
+|---|---|---|---|
+| Idle (enabled, clock running, no data) | 1.31 mW | - | - |
+| APB data mode | 2.86 mW | 0.44 Gbps | 52.5 pJ/byte |
+| AXI4-Stream mode | 3.02 mW | 0.86 Gbps | 28.2 pJ/byte (3.5 pJ/bit) |
+
+Leakage is about 0.1 uW; idle power is the clock tree and flip-flop clock pins, so clock gating is the next saving. The flow's vectorless estimate (4.96 mW) is 64 % too high.
+
+**Reproduce.** Gate-level simulation (VCS), from `sim/gls`; the local copies of the cell models only change `default_nettype none` to `wire`, which VCS needs for the sky130 primitives:
+
+```bash
+for f in primitives.v sky130_fd_sc_hd.v; do sed 's/`default_nettype none/`default_nettype wire/' ../../tb/gls/sky130/$f > $f; done
+vcs -full64 -sverilog -timescale=1ns/1ps '+define+GLS+FUNCTIONAL+UNIT_DELAY=#1+CLK_HALF_NS=18' primitives.v sky130_fd_sc_hd.v ../../impl/results/final/crc_accelerator_top.nl.v ../../tb/directed/tb_crc_directed.sv -top tb_crc_directed -o simv_gls
+# add +POWER_RUN=1 (stream), 2 (APB) or 0 (idle) to the define list to write saif_*.saif
+```
+
+Power (LibreLane nix-shell, from `impl/power`; the SAIF durations were converted to integers for OpenSTA):
+
+```bash
+for w in vectorless idle apb stream; do W=$w openroad -no_init -no_splash -exit power.tcl; done 2>&1 | tee power_report.txt
+```
