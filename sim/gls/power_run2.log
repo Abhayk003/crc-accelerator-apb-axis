@@ -1,0 +1,15 @@
+Command: /home/synp11/crc_accel/sim/gls/./simv_pwr2 -l power_run2.log
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2-1_Full64; Runtime version R-2020.12-SP2-1_Full64;  Dec 22 02:13 2026
+==== tb_crc_directed  DATA_W=32  FIFO_DEPTH=8 ====
+--- power workload 2: 10 x 1500-byte CRC-32 packets, clock period 36 ns
+    activity window: 275400000 (7650 clock cycles)
+==== 20 checks, 0 errors ====
+**** TEST PASSED ****
+$finish called from file "../../tb/directed/tb_crc_directed.sv", line 539.
+$finish at simulation time            276318000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 276318000 ps
+CPU Time:      2.010 seconds;       Data structure size:   0.5Mb
+Tue Dec 22 02:13:34 2026

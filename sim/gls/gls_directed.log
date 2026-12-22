@@ -1,0 +1,30 @@
+Command: /home/synp11/crc_accel/sim/gls/./simv_gls -l gls_directed.log
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2-1_Full64; Runtime version R-2020.12-SP2-1_Full64;  Dec 22 02:12 2026
+==== tb_crc_directed  DATA_W=32  FIFO_DEPTH=8 ====
+--- reset values
+--- known vectors ("123456789")
+--- checksum (RFC 1071)
+--- every TKEEP tail / APB word tail
+--- random packets (30 per mode)
+--- backpressure (FIFO fills before START)
+--- back-to-back stream packets (12)
+--- error responses
+--- soft reset
+--- performance (CRC-32, no idle cycles, assumed 100 MHz)
+    mode  DATA_W  bytes  cycles  bits/cycle  Gbps@100MHz
+    APB       32     64      32       16.00         1.60
+    APB       32    512     256       16.00         1.60
+    APB       32   1500     750       16.00         1.60
+    AXIS      32     64      17       30.12         3.01
+    AXIS      32    512     129       31.75         3.18
+    AXIS      32   1500     376       31.91         3.19
+==== 405 checks, 0 errors ====
+**** TEST PASSED ****
+$finish called from file "../../tb/directed/tb_crc_directed.sv", line 539.
+$finish at simulation time            377370000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 377370000 ps
+CPU Time:      1.250 seconds;       Data structure size:   0.5Mb
+Tue Dec 22 02:12:27 2026
