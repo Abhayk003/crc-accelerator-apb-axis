@@ -289,3 +289,11 @@ Power (LibreLane nix-shell, from `impl/power`; the SAIF durations were converted
 ```bash
 for w in vectorless idle apb stream; do W=$w openroad -no_init -no_splash -exit power.tcl; done 2>&1 | tee power_report.txt
 ```
+
+## 8. Layout
+
+| Full chip, metal 1-5 routing | Upper metals and power grid | Standard-cell close-up |
+|---|---|---|
+| ![](impl/results/final/images/layout_routing.png) | ![](impl/results/final/images/layout_upper_metals.png) | ![](impl/results/final/images/layout_cells.png) |
+
+Rendered from the final GDS with `impl/render_layout.py` (KLayout, sky130 layer colours).
