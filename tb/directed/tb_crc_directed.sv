@@ -40,7 +40,10 @@ module tb_crc_directed;
   // ---------------- clock / reset ----------------
   logic clk = 1'b0;
   logic rst_n = 1'b0;
-  always #5 clk = ~clk;   // 100 MHz
+`ifndef CLK_HALF_NS
+  `define CLK_HALF_NS 5
+`endif
+  always #(`CLK_HALF_NS) clk = ~clk;   // 100 MHz unless CLK_HALF_NS is set
 
   // ---------------- DUT signals ----------------
   logic          psel = 1'b0, penable = 1'b0, pwrite = 1'b0;
@@ -54,7 +57,11 @@ module tb_crc_directed;
   logic          tready;
   logic          irq;
 
+`ifdef GLS
+  crc_accelerator_top dut (   // post-route gate-level netlist (DATA_W = 32, FIFO_DEPTH = 8)
+`else
   crc_accelerator_top #(.DATA_W(DW), .FIFO_DEPTH(FD)) dut (
+`endif
     .clk(clk), .rst_n(rst_n),
     .psel(psel), .penable(penable), .pwrite(pwrite), .paddr(paddr), .pwdata(pwdata),
     .prdata(prdata), .pready(pready), .pslverr(pslverr),
@@ -461,6 +468,48 @@ module tb_crc_directed;
     end
   endtask
 
+  // ---------------- power workloads (switching activity for power analysis) ----------------
+  // POWER_RUN = 1: CRC-32 stream packets back to back; 2: CRC-32 over APB; 0: idle (enabled, no data)
+`ifdef POWER_RUN
+  `ifndef POWER_PKTS
+    `define POWER_PKTS 10
+  `endif
+  `ifdef VCS
+  initial $set_gate_level_monitoring("rtl_on");
+  `endif
+
+  task automatic t_power(input int mode, input int n_pkts);
+    bit [31:0] crc, cyc;
+    bytes_t    d;
+    time       t0;
+    $display("--- power workload %0d: %0d x 1500-byte CRC-32 packets, clock period %0d ns",
+             mode, n_pkts, 2 * `CLK_HALF_NS);
+    set_cfg(0, 0, 0, 0, 4'd4, 0, 0, 0);
+    if (mode == 0) wr(A_CTRL, CTRL_AXIS_ARM);
+    t0 = $time;
+  `ifdef VCS
+    $set_toggle_region(tb_crc_directed.dut);
+    $toggle_start();
+  `endif
+    if (mode == 0) repeat (n_pkts * 400) @(posedge clk);
+    else begin
+      for (int i = 0; i < n_pkts; i++) begin
+        d = rand_bytes(1500);
+        if (mode == 1) run_axis(d, 0, crc, cyc);
+        else           run_apb(d, crc, cyc);
+        check($sformatf("power packet %0d CRC", i), crc, ref_calc(d));
+      end
+    end
+  `ifdef VCS
+    $toggle_stop();
+    if (mode == 1)      $toggle_report("saif_stream.saif", 1.0e-12, "tb_crc_directed.dut");
+    else if (mode == 2) $toggle_report("saif_apb.saif",    1.0e-12, "tb_crc_directed.dut");
+    else                $toggle_report("saif_idle.saif",   1.0e-12, "tb_crc_directed.dut");
+  `endif
+    $display("    activity window: %0t (%0d clock cycles)", $time - t0, ($time - t0) / (2 * `CLK_HALF_NS));
+  endtask
+`endif
+
   // ---------------- main ----------------
   initial begin
     $display("==== tb_crc_directed  DATA_W=%0d  FIFO_DEPTH=%0d ====", DW, FD);
@@ -468,6 +517,9 @@ module tb_crc_directed;
     rst_n <= 1'b1;
     repeat (3) @(posedge clk);
 
+`ifdef POWER_RUN
+    t_power(`POWER_RUN, `POWER_PKTS);
+`else
     t_reset_values();
     t_known_vectors();
     t_checksum();
@@ -478,6 +530,7 @@ module tb_crc_directed;
     t_errors();
     t_soft_reset();
     t_perf();
+`endif
 
     repeat (10) @(posedge clk);
     $display("==== %0d checks, %0d errors ====", checks, errors);
