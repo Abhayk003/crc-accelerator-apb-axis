@@ -14,10 +14,10 @@ if { [info exists ::env(CLOCK_PORT)] } {
 }
 set port_args [get_ports $clock_port]
 puts "\[INFO] Using clock $clock_port…"
-create_clock {*}$port_args -name $clock_port -period 45
+create_clock {*}$port_args -name $clock_port -period 36
 
-set input_delay_value [expr 45 * $::env(IO_DELAY_CONSTRAINT) / 100]
-set output_delay_value [expr 45 * $::env(IO_DELAY_CONSTRAINT) / 100]
+set input_delay_value [expr 36 * $::env(IO_DELAY_CONSTRAINT) / 100]
+set output_delay_value [expr 36 * $::env(IO_DELAY_CONSTRAINT) / 100]
 puts "\[INFO] Setting output delay to: $output_delay_value"
 puts "\[INFO] Setting input delay to: $input_delay_value"
 

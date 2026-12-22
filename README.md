@@ -186,7 +186,7 @@ Presets: 1 CRC-8/SMBUS, 2 CRC-16/CCITT-FALSE, 3 CRC-16/MODBUS, 4 CRC-32, 5 CRC-3
 3. **Byte order.** Little-endian: byte 0 is DATA_IN[7:0] or TDATA[7:0], and it is processed first.
 4. **Errors (PSLVERR):** unmapped or misaligned address, a config write while busy, or DATA_IN when no APB packet expects data. An erroring transfer has no effect and sets STATUS.ERR.
 5. **DONE** is cleared by W1C, by START, or by SOFT_RST. `irq = IRQ_EN & DONE`.
-6. **Clock frequency.** Throughput is reported in bits/cycle; Gbps figures assume 100 MHz. The sky130 layout signs off at 22.2 MHz at the slow corner, about 48 MHz typical (see section 6).
+6. **Clock frequency.** Throughput is reported in bits/cycle; Gbps figures assume 100 MHz. The sky130 layout signs off at 27.8 MHz at the slow corner, about 57 MHz typical (see section 6).
 
 ## 4. Verification status of this delivery
 - C reference model: matches zlib, binascii and the CRC catalogue check values.
@@ -236,19 +236,22 @@ The DATA_W = 32 configuration was implemented to GDS with the open-source LibreL
 
 | Metric | Value |
 |---|---|
-| Sign-off clock | 45 ns (22.2 MHz), met at all 9 corners |
-| Worst setup slack | +5.60 ns at max_ss (slow-corner path 39.4 ns) |
-| Typical-corner reg-to-reg path | 20.9 ns (about 48 MHz) |
-| Worst hold slack | +0.107 ns, 0 violations |
+| Sign-off clock | 36 ns (27.8 MHz), met at all 9 corners |
+| Worst setup slack | +3.03 ns at max_ss (slow-corner path 33.0 ns) |
+| Typical-corner reg-to-reg path | 17.4 ns (about 57 MHz) |
+| Worst hold slack | +0.099 ns, 0 violations |
 | DRC / LVS / antenna | Passed / Passed / Passed |
-| Die area, utilization | 172,055 um^2, 52.6 % |
-| Cells, wire length | 31,517, 260,791 um |
+| Die area, utilization | 183,378 um^2, 49.4 % |
+| Cells, wire length | 35,075, 238,497 um |
+| Design-rule warnings | 11 max slew (slow corner only), 0 max cap, 23 max fanout |
 
-**Closure method.** Placement, routing and timing repair run against a 25 ns clock (`CLOCK_PERIOD` 25, post-global-routing repair enabled). Only the final sign-off timing check uses `impl/signoff_45ns.sdc`, which is LibreLane's default SDC with a 45 ns period. Relaxing the implementation clock instead produced slower layouts.
+**Closure method.** Placement, routing and timing repair run against a 25 ns clock (`CLOCK_PERIOD` 25, post-global-routing repair enabled, all repair margins 50 %, `SYNTH_ABC_BUFFERING` on). Only the final sign-off timing check uses `impl/signoff_36ns.sdc`, which is LibreLane's default SDC with a 36 ns period. Relaxing the implementation clock instead produced slower layouts.
 
-**Iteration 2** (registered configuration and aligned polynomial, branch `iteration2-registered-cfg`) was about 30 % faster before layout, but 11-14 % slower and 12 % larger after routing, so the final layout uses the original RTL. The timing of all nine runs is in `impl/results/all_runs_timing.txt`.
+**Slew cleanup.** With default repair margins the layout closed at 45 ns but had 1,973 slow-corner slew warnings, mostly on control nets such as `soft_rst_pulse` buffered with weak `buf_1` cells. Larger repair margins plus synthesis buffering cut them to 11 and shortened the slow-corner path from 39.4 to 33.0 ns, which allowed the 36 ns sign-off. Reports of that earlier 45 ns layout are in `impl/results/final_v1/`.
 
-**Known limitations.** 1,973 max-slew warnings at the slow corner against LibreLane's 0.75 ns rule (worst 1.67 ns, on one net), 4 max-capacitance warnings (at most 12 % over) and 18 fanout warnings. Power is not reported, because the vectorless estimate is unreliable for this design.
+**Iteration 2** (registered configuration and aligned polynomial, branch `iteration2-registered-cfg`) was about 30 % faster before layout, but 11-14 % slower and 12 % larger after routing, so the final layout uses the original RTL. The timing of all twelve runs is in `impl/results/all_runs_timing.txt`.
+
+**Known limitations.** 11 max-slew warnings at the slow corner on two nets (worst 1.01 ns against LibreLane's 0.75 ns rule, inside the cells' characterized range) and 23 soft fanout warnings. Power is not reported, because the vectorless estimate is unreliable for this design.
 
 **Reproduce** (inside the LibreLane nix-shell):
 
